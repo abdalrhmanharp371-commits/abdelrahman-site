@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdalrhmanharp371-commits.github.io/abdelrahman-site/sitemap.xml
