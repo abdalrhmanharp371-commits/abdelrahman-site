@@ -219,4 +219,26 @@
       }
     });
   }
+
+  /* ---------- random episode ---------- */
+  var rnd = doc.getElementById('randomEp');
+  if (rnd) {
+    rnd.addEventListener('click', function () {
+      var go = function (files) {
+        var list = (files || []).filter(function (e) { return e && e.f && e.f !== window.location.pathname.split('/').pop(); });
+        if (!list.length) { window.location.href = 'stories.html'; return; }
+        window.location.href = list[Math.floor(Math.random() * list.length)].f;
+      };
+      fetch('episodes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(go).catch(function () { window.location.href = 'stories.html'; });
+    });
+  }
+
+  /* ---------- offline shell ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      }, 1800);
+    });
+  }
 })();
