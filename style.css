@@ -594,3 +594,17 @@ main{animation:pageIn .5s var(--ease) both}
 /* episode player: keep it readable on a phone */
 .ep-player-wrap .player{max-width:330px;margin-inline:auto}
 @media(min-width:860px){.ep-player-wrap .player{max-width:100%}}
+
+/* ---------- desktop hero: two columns ---------- */
+@media(min-width:980px){
+  .hero{padding-block:clamp(52px,6.5vw,92px) clamp(56px,7vw,96px)}
+  .hero-inner{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.84fr);gap:18px 56px;align-items:center}
+  .hero-inner > *{grid-column:1}
+  .hero-inner > .featured{grid-column:2;grid-row:1 / span 9;margin-top:0;align-self:center}
+  .hero-lead{font-size:1.2rem;max-width:34ch}
+  .hero-meta{margin-top:20px}
+  .hero-arch{left:auto;right:6%;width:min(46vw,520px);opacity:.42}
+  .featured{padding:18px}
+  .featured .player{max-width:100%}
+  .featured-title{font-size:1.35rem}
+}
