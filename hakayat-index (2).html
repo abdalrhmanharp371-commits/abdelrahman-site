@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حكايات الظلام — قصص رعب مصرية كل يوم</title>
+<meta name="description" content="حكايات الظلام: قصص رعب مصرية قصيرة، قصة جديدة كل يوم. حلقات كاملة، وأرشيف كل الحكايات، وخدمات كتابة سكريبتات الرعب وتغليف الحلقات.">
+<meta name="theme-color" content="#07060a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حكايات الظلام — قصص رعب مصرية كل يوم">
+<meta property="og:description" content="قصص رعب مصرية قصيرة، قصة جديدة كل يوم.">
+<meta property="og:image" content="https://i.ytimg.com/vi/hZMlQaXBwC0/hqdefault.jpg">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%2307060a'/%3E%3Cpath d='M20.5 15.2A8.6 8.6 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z' fill='none' stroke='%23c1121f' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#07060a; --ink-2:#0b0910; --ink-3:#120e17;
+  --bone:#efe7db; --ash:#9b9287; --ash-2:#6d655d;
+  --blood:#c1121f; --blood-2:#8a0d16; --ember:#ff4d4d;
+  --line:rgba(239,231,219,.09); --line-2:rgba(239,231,219,.16);
+  --max:1180px; --r:16px;
+  --display:"Aref Ruqaa",Georgia,serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--ink); color:var(--bone);
+  font-family:var(--body); font-weight:300; line-height:1.85;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 50% -10%, rgba(193,18,31,.20), transparent 65%),
+    radial-gradient(700px 500px at 100% 100%, rgba(193,18,31,.08), transparent 60%),
+    radial-gradient(600px 400px at 0% 40%, rgba(120,20,60,.07), transparent 60%);
+}
+.grain{
+  position:fixed; inset:-50%; z-index:2; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 6s steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}
+  60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.25;margin:0}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px;position:relative;z-index:3}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,6,10,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:68px;max-width:var(--max);margin:0 auto;padding:0 22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.22rem;letter-spacing:.2px}
+.brand svg{width:26px;height:26px;color:var(--blood);filter:drop-shadow(0 0 10px rgba(193,18,31,.55))}
+.nav-links{display:flex;gap:22px;margin-inline-start:auto;font-size:.94rem;color:var(--ash)}
+.nav-links a{position:relative;padding:6px 0;transition:color .25s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--bone)}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--blood);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
+.nav-cta{font-size:.9rem;padding:9px 18px;border:1px solid var(--line-2);border-radius:100px;color:var(--bone);transition:.25s}
+.nav-cta:hover{background:var(--blood);border-color:var(--blood);box-shadow:0 8px 30px rgba(193,18,31,.35)}
+.burger{display:none;margin-inline-start:auto;background:none;border:0;color:var(--bone);padding:8px}
+@media(max-width:820px){
+  .nav-links{position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:rgba(8,7,12,.98);
+    border-bottom:1px solid var(--line);padding:10px 22px 24px;transform:translateY(-120%);transition:transform .35s ease;font-size:1.05rem}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav-links.open{transform:translateY(0)}
+  .nav-cta{display:none}
+  .burger{display:block}
+}
+
+/* hero */
+.hero{position:relative;padding:clamp(64px,13vh,130px) 0 clamp(48px,8vh,90px);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(193,18,31,.5),transparent)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:.85rem;letter-spacing:.16em;color:var(--ash);text-transform:uppercase}
+.kicker::before{content:"";width:34px;height:1px;background:var(--blood)}
+.hero h1{font-size:clamp(3.4rem,11vw,7.4rem);margin:18px 0 0;letter-spacing:-.01em;
+  text-shadow:0 0 60px rgba(193,18,31,.35),0 2px 0 rgba(0,0,0,.4)}
+.hero .lede{max-width:46ch;color:#c9c0b4;font-size:clamp(1rem,2.4vw,1.16rem);margin:18px 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:100px;font-size:.98rem;font-weight:500;transition:.28s;border:1px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:linear-gradient(180deg,#d4192a,#9c0f1a);color:#fff;box-shadow:0 14px 40px rgba(193,18,31,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(193,18,31,.5)}
+.btn-ghost{border-color:var(--line-2);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--blood);color:#fff;background:rgba(193,18,31,.12)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:46px;color:var(--ash);font-size:.9rem}
+.stats b{display:block;font-family:var(--display);font-size:1.7rem;color:var(--bone);line-height:1.2}
+
+/* sections */
+.section{padding:clamp(56px,9vh,96px) 0;position:relative;z-index:3}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.9rem,4.6vw,2.9rem)}
+.sec-num{font-family:var(--body);font-size:.78rem;letter-spacing:.3em;color:var(--blood);display:block;margin-bottom:10px}
+.sec-head p{color:var(--ash);max-width:44ch;margin:8px 0 0;font-size:.98rem}
+.link-more{color:var(--bone);font-size:.92rem;border-bottom:1px solid var(--blood);padding-bottom:3px;white-space:nowrap}
+.link-more:hover{color:#fff}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.card{display:block;position:relative;padding:10px;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(193,18,31,.55);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px rgba(193,18,31,.15)}
+.card-media{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#120e17}
+.card-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.06) brightness(.92);transition:.5s}
+.card:hover .card-media img{transform:scale(1.04);filter:saturate(1) contrast(1.05) brightness(1)}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,6,10,.85))}
+.card-play{position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:#fff;opacity:0;transition:.3s}
+.card-play svg{background:rgba(193,18,31,.92);border-radius:50%;padding:9px;width:44px;height:44px;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.card:hover .card-play{opacity:1}
+.card-title{font-family:var(--body);font-weight:500;font-size:.94rem;line-height:1.6;margin:12px 2px 4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.card-meta{font-size:.76rem;color:var(--ash-2);margin:0 2px 4px;display:block}
+
+/* spotlight */
+.spot{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;
+  border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px);background:
+  radial-gradient(600px 300px at 100% 0%,rgba(193,18,31,.13),transparent 60%),rgba(255,255,255,.02)}
+.spot-frame{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.spot-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.spot h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:14px}
+.spot p{color:var(--ash);margin:0 0 22px}
+@media(max-width:820px){.spot{grid-template-columns:1fr}}
+
+/* stories */
+.colls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.coll{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:rgba(255,255,255,.02);position:relative;transition:.3s}
+.coll:hover{border-color:rgba(193,18,31,.4);background:rgba(193,18,31,.05)}
+.coll h3{font-size:1.28rem;margin-bottom:8px}
+.coll p{color:var(--ash);font-size:.9rem;margin:0 0 16px}
+.coll ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.coll li a{font-size:.9rem;color:#cfc6ba;display:block;padding-inline-start:16px;position:relative;line-height:1.5}
+.coll li a::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blood);opacity:.75}
+.coll li a:hover{color:#fff}
+.coll-count{display:block;margin-top:16px;font-size:.78rem;color:var(--ash-2);letter-spacing:.08em}
+
+/* services */
+.services{background:linear-gradient(180deg,rgba(193,18,31,.05),transparent 60%);border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(10,8,14,.75);display:flex;flex-direction:column;gap:14px;transition:.3s}
+.plan:hover{transform:translateY(-3px);border-color:rgba(193,18,31,.45)}
+.plan.feature{border-color:rgba(193,18,31,.55);box-shadow:0 24px 60px rgba(193,18,31,.16)}
+.plan h3{font-size:1.2rem}
+.plan .price{font-family:var(--display);font-size:2.4rem;line-height:1;color:#fff}
+.plan .price small{font-family:var(--body);font-size:.85rem;color:var(--ash);margin-inline-start:6px}
+.plan p{color:var(--ash);font-size:.9rem;margin:0;flex:1}
+.plan .btn{justify-content:center;padding:12px 18px;font-size:.92rem}
+.badge{align-self:flex-start;font-size:.72rem;letter-spacing:.12em;color:#ffd7d7;background:rgba(193,18,31,.25);border:1px solid rgba(193,18,31,.4);padding:4px 10px;border-radius:100px}
+.note{color:var(--ash-2);font-size:.85rem;margin-top:18px}
+
+/* episode page */
+.ep-view{padding:34px 0 80px}
+.back{color:var(--ash);font-size:.9rem;display:inline-flex;gap:8px;align-items:center;margin-bottom:22px}
+.back:hover{color:#fff}
+.ep-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:38px;align-items:start}
+@media(max-width:820px){.ep-layout{grid-template-columns:1fr;gap:22px}}
+.player{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ep-body h1{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:16px}
+.ep-body .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tag{font-size:.78rem;color:var(--ash);border:1px solid var(--line-2);border-radius:100px;padding:4px 12px}
+.ep-actions{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 30px}
+.ep-nav{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:20px;font-size:.92rem}
+.ep-nav a{color:var(--ash)}
+.ep-nav a:hover{color:#fff}
+
+/* episode desc */
+.ep-desc{color:#bdb3a7;font-size:1rem;line-height:1.9;margin:0 0 26px;border-inline-start:2px solid rgba(193,18,31,.5);padding-inline-start:16px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:44px 0 34px;position:relative;z-index:3}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .brand{font-size:1.05rem}
+.foot-links{display:flex;gap:20px;font-size:.9rem;color:var(--ash)}
+.foot-links a:hover{color:#fff}
+.copy{color:var(--ash-2);font-size:.8rem;margin-top:18px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .grain{animation:none}
+  html{scroll-behavior:auto}
+}
+::selection{background:rgba(193,18,31,.6);color:#fff}
+:focus-visible{outline:2px solid var(--blood);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#/" aria-label="حكايات الظلام - الرئيسية">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 15.2A8.6 8.6 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.6" cy="7.4" r="1.25" fill="currentColor"/></svg>
+      <span>حكايات الظلام</span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav-links" id="navlinks">
+      <a href="#/">الرئيسية</a>
+      <a href="#/episodes">الحلقات</a>
+      <a href="#/stories">القصص</a>
+      <a href="#/services">الخدمات</a>
+    </nav>
+    <a class="nav-cta" href="https://www.youtube.com/@HekayatAlZalamAR?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+  </div>
+</header>
+<main id="app">
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">قصص رعب مصرية · قصة جديدة كل يوم</span>
+      <h1>حكايات الظلام</h1>
+      <p class="lede">من البيوت اللي جنبك، ومن الشوارع اللي بتمشي فيها كل يوم، ومن الحاجات العادية اللي بتحصل فيها حاجة مش عادية. قصة قصيرة، صوت وصورة، وكل يوم حكاية جديدة.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/ep/hZMlQaXBwC0">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          شاهد أحدث حلقة
+        </a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@HekayatAlZalamAR?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+      </div>
+      <div class="stats">
+        <div><b>128</b> قصة على القناة</div>
+        <div><b>كل يوم</b> حلقة جديدة</div>
+        <div><b>يوتيوب</b> Shorts</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="latest">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-num">٠١ — الحلقات</span>
+          <h2>أحدث الحكايات</h2>
+          <p>كل حلقة حكاية كاملة، تقدر تخلصها في دقيقة.</p>
+        </div>
+        <a class="link-more" href="#/episodes">كل الحلقات (128)</a>
+      </div>
+      <div class="grid">
+        <a class="card" href="#/ep/hZMlQaXBwC0" data-ep="hZMlQaXBwC0">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/hZMlQaXBwC0/hqdefault.jpg" alt="القهوجي حطّ كوباية شاي رابعة وإحنا تلاتة 😱 | رعب #Shorts" loading="eager" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">القهوجي حطّ كوباية شاي رابعة وإحنا تلاتة 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #1</span>
+</a>
+<a class="card" href="#/ep/Pi6IWdmKdzM" data-ep="Pi6IWdmKdzM">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/Pi6IWdmKdzM/hqdefault.jpg" alt="الحمّام اللي بقى بيصرّف الماية لفوق 😱 | رعب #Shorts" loading="eager" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">الحمّام اللي بقى بيصرّف الماية لفوق 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #2</span>
+</a>
+<a class="card" href="#/ep/BiScsRmhpJk" data-ep="BiScsRmhpJk">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/BiScsRmhpJk/hqdefault.jpg" alt="الطاحون اللي فضل يطحن والغيط فاضي 😱 | رعب #Shorts" loading="eager" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">الطاحون اللي فضل يطحن والغيط فاضي 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #3</span>
+</a>
+<a class="card" href="#/ep/4ckVKuZLiU0" data-ep="4ckVKuZLiU0">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/4ckVKuZLiU0/hqdefault.jpg" alt="الموس اللي حلقت في الهوا وأنا لسه ما قعدتش 😱 | رعب #Shorts" loading="eager" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">الموس اللي حلقت في الهوا وأنا لسه ما قعدتش 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #4</span>
+</a>
+<a class="card" href="#/ep/KXIBfkVLQ_Q" data-ep="KXIBfkVLQ_Q">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/KXIBfkVLQ_Q/hqdefault.jpg" alt="الكلب اللي فضل ينبح على الباب الفاضي 😱 | رعب #Shorts" loading="lazy" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">الكلب اللي فضل ينبح على الباب الفاضي 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #5</span>
+</a>
+<a class="card" href="#/ep/fe5eldftMTI" data-ep="fe5eldftMTI">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/fe5eldftMTI/hqdefault.jpg" alt="الزبون اللي بييجي كل ليلة يشتري نفس الحاجة 😱 | رعب #Shorts" loading="lazy" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">الزبون اللي بييجي كل ليلة يشتري نفس الحاجة 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #6</span>
+</a>
+<a class="card" href="#/ep/sG4uZYFKT-k" data-ep="sG4uZYFKT-k">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/sG4uZYFKT-k/hqdefault.jpg" alt="المحطة اللي نادت اسمي في الميكروفون وأنا مش مسافر 😱 | رعب #Shorts" loading="lazy" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">المحطة اللي نادت اسمي في الميكروفون وأنا مش مسافر 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #7</span>
+</a>
+<a class="card" href="#/ep/YwfDtFEJdsQ" data-ep="YwfDtFEJdsQ">
+  <div class="card-media"><img src="https://i.ytimg.com/vi/YwfDtFEJdsQ/hqdefault.jpg" alt="التلاجة اللي رجّعت الأكل اللي أكلناه 😱 | رعب #Shorts" loading="lazy" decoding="async" width="480" height="360"><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <h3 class="card-title">التلاجة اللي رجّعت الأكل اللي أكلناه 😱 | رعب #Shorts</h3>
+  <span class="card-meta">حلقة #8</span>
+</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stories-teaser">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-num">٠٢ — القصص</span>
+          <h2>عالم واحد، حكايات كتير</h2>
+          <p>الحكايات كلها من مصر، بس مصر اللي فيها حاجة غلط. اختار من الفئات دي وابدأ من أي حكاية.</p>
+        </div>
+        <a class="link-more" href="#/stories">كل القصص</a>
+      </div>
+      <div class="colls">
+        <article class="coll">
+  <h3>حكايات البيت</h3>
+  <p>البيت اللي فيه حاجة غلط: أوضة، سرير، مراية، باب، سطوح.</p>
+  <ul><li><a href="#/ep/Pi6IWdmKdzM">الحمّام اللي بقى بيصرّف الماية لفوق 😱 | رعب #Shorts</a></li><li><a href="#/ep/KXIBfkVLQ_Q">الكلب اللي فضل ينبح على الباب الفاضي 😱 | رعب #Shorts</a></li><li><a href="#/ep/YwfDtFEJdsQ">التلاجة اللي رجّعت الأكل اللي أكلناه 😱 | رعب #Shorts</a></li><li><a href="#/ep/3EMTA0r6KQ4">الخطوات اللي على السطوح وأهل البيت نايمين 😱 | رعب #Shorts</a></li></ul>
+  <span class="coll-count">29 قصة</span>
+</article>
+<article class="coll">
+  <h3>حكايات الشارع</h3>
+  <p>الميكروباص، المحطة، الطريق، واللي بيمشي وراك في نص الليل.</p>
+  <ul><li><a href="#/ep/sG4uZYFKT-k">المحطة اللي نادت اسمي في الميكروفون وأنا مش مسافر 😱 | رعب #Shorts</a></li><li><a href="#/ep/OkptW_3Qa-8">الميكروباص اللي رجّعني لنفس المكان تلات مرات 😱 | رعب #Shorts</a></li><li><a href="#/ep/AW1UDQLrcW8">عربية الكارو اللي وقفت لوحدها قدام بيتنا 😱 | رعب #Shorts</a></li><li><a href="#/ep/s-a7E4wWqGk">عربية في الجراج بنفس لوحة عربيتنا 😱 | رعب #Shorts</a></li></ul>
+  <span class="coll-count">13 قصة</span>
+</article>
+<article class="coll">
+  <h3>حكايات الشغل</h3>
+  <p>شيفت الليل، الزبون اللي بيرجع، والقهوجي اللي بيعد كوبايات.</p>
+  <ul><li><a href="#/ep/hZMlQaXBwC0">القهوجي حطّ كوباية شاي رابعة وإحنا تلاتة 😱 | رعب #Shorts</a></li><li><a href="#/ep/fe5eldftMTI">الزبون اللي بييجي كل ليلة يشتري نفس الحاجة 😱 | رعب #Shorts</a></li><li><a href="#/ep/0RNwo7nPxKA">الفرن البلدي اللي خبز رغيف في نص الليل 😱 | رعب #Shorts</a></li><li><a href="#/ep/s-a7E4wWqGk">عربية في الجراج بنفس لوحة عربيتنا 😱 | رعب #Shorts</a></li></ul>
+  <span class="coll-count">14 قصة</span>
+</article>
+<article class="coll">
+  <h3>حكايات المدرسة</h3>
+  <p>الفصل الفاضي، الجرس اللي رن لوحده، والامتحان اللي مش بيخلص.</p>
+  <ul><li><a href="#/ep/jaKya_3oLpY">جرس المدرسة اللي رنّ وأنا لوحدي في الفصل 😱 | رعب #Shorts</a></li><li><a href="#/ep/RKmOjdy5tYY">الجرس اللي رنّ جوه الشنطة 😱 | رعب #Shorts</a></li><li><a href="#/ep/-2YfeaH6ILU">الكتاب اللي رسم اللي هيحصل لي 😱 | رعب #Shorts</a></li><li><a href="#/ep/0m0E2G93Ew0">الفصل المقفول اللي في مدرستنا 😱 | رعب #Shorts</a></li></ul>
+  <span class="coll-count">6 قصة</span>
+</article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-num">٠٣ — الخدمات</span>
+          <h2>عندك قناة؟ محتاج قصة؟</h2>
+          <p>سكريبتات رعب جاهزة للتصوير، وتغليف يخلّي الناس تدوس على الفيديو.</p>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>سكريبت رعب</h3>
+          <div class="price">150 <small>ج.م</small></div>
+          <p>قصة كاملة جاهزة للتصوير: افتتاحية من أول ثانية، حبكة، وآخر سطر يفضل في دماغ المشاهد.</p>
+          <a class="btn btn-ghost" href="https://wa.me/201105852579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%83%D8%B1%D9%8A%D8%A8%D8%AA%20%D8%B1%D8%B9%D8%A8%20%D9%85%D9%86%20%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب سكريبت</a>
+        </article>
+        <article class="plan">
+          <h3>تغليف الحلقة</h3>
+          <div class="price">75 <small>ج.م</small></div>
+          <p>عنوان + صورة مصغرة (ثمبنيل) للحلقة، مصممين على مقاس يوتيوب وموبايل.</p>
+          <a class="btn btn-ghost" href="https://wa.me/201105852579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%AD%D9%84%D9%82%D8%A9%20%28%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%2B%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%29%20%D9%85%D9%86%20%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب تغليف</a>
+        </article>
+        <article class="plan feature">
+          <span class="badge">الأكثر طلباً</span>
+          <h3>السكريبت + التغليف</h3>
+          <div class="price">200 <small>ج.م</small></div>
+          <p>الباقة الكاملة: القصة والتغليف مع بعض، بسعر أقل من الاتنين لوحدهم.</p>
+          <a class="btn btn-primary" href="https://wa.me/201105852579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D9%8A%D8%A8%D8%AA%20%2B%20%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D9%85%D9%86%20%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب الباقة</a>
+        </article>
+      </div>
+      <p class="note">الطلب والرد على واتساب. الدفع فودافون كاش.</p>
+    </div>
+  </section>
+</div>
+  <div class="view" id="view-episodes" hidden>
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">الحلقات</span>
+            <h2>كل الحكايات</h2>
+            <p>128 قصة، من الأحدث للأقدم.</p>
+          </div>
+          <a class="link-more" href="https://www.youtube.com/@HekayatAlZalamAR?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+        </div>
+        <div class="grid"></div>
+      </div>
+    </section>
+  </div>
+  <div class="view" id="view-stories" hidden>
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">القصص</span>
+            <h2>فئات الحكايات</h2>
+            <p>نفس العالم، نفس الليل، بس كل مكان فيه حكايته.</p>
+          </div>
+        </div>
+        <div class="colls"></div>
+      </div>
+    </section>
+  </div>
+  <div class="view" id="view-services" hidden>
+    <section class="section services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">الخدمات</span>
+            <h2>خدمات حكايات الظلام</h2>
+            <p>سكريبتات رعب وتغليف حلقات، لأصحاب القنوات اللي بتبدأ.</p>
+          </div>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <h3>سكريبت رعب</h3>
+            <div class="price">150 <small>ج.م</small></div>
+            <p>قصة كاملة جاهزة للتصوير: افتتاحية من أول ثانية، حبكة، وآخر سطر يفضل في دماغ المشاهد.</p>
+            <a class="btn btn-ghost" href="https://wa.me/201105852579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%83%D8%B1%D9%8A%D8%A8%D8%AA%20%D8%B1%D8%B9%D8%A8%20%D9%85%D9%86%20%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب سكريبت</a>
+          </article>
+          <article class="plan">
+            <h3>تغليف الحلقة</h3>
+            <div class="price">75 <small>ج.م</small></div>
+            <p>عنوان + صورة مصغرة (ثمبنيل) للحلقة، مصممين على مقاس يوتيوب وموبايل.</p>
+            <a class="btn btn-ghost" href="https://wa.me/201105852579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%AD%D9%84%D9%82%D8%A9%20%28%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%2B%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D8%B5%D8%BA%D8%B1%D8%A9%29%20%D9%85%D9%86%20%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب تغليف</a>
+          </article>
+          <article class="plan feature">
+            <span class="badge">الأكثر طلباً</span>
+            <h3>السكريبت + التغليف</h3>
+            <div class="price">200 <small>ج.م</small></div>
+            <p>الباقة الكاملة: القصة والتغليف مع بعض، بسعر أقل من الاتنين لوحدهم.</p>
+            <a class="btn btn-primary" href="https://wa.me/201105852579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D9%8A%D8%A8%D8%AA%20%2B%20%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D9%85%D9%86%20%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B8%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب الباقة</a>
+          </article>
+        </div>
+        <p class="note">الطلب والرد على واتساب. الدفع فودافون كاش.</p>
+      </div>
+    </section>
+  </div>
+  <div class="view" id="view-ep" hidden>
+    <section class="section ep-view">
+      <div class="wrap">
+        <a class="back" href="#/episodes">→ كل الحلقات</a>
+        <div class="ep-layout">
+          <div class="player"></div>
+          <div class="ep-body"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="#/">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 15.2A8.6 8.6 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.6" cy="7.4" r="1.25" fill="currentColor"/></svg>
+        <span>حكايات الظلام</span>
+      </a>
+      <nav class="foot-links">
+        <a href="https://www.youtube.com/@HekayatAlZalamAR" target="_blank" rel="noopener">يوتيوب</a>
+        <a href="#/episodes">الحلقات</a>
+        <a href="#/stories">القصص</a>
+        <a href="#/services">الخدمات</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 حكايات الظلام. كل الحكايات من وحي الخيال.</p>
+  </div>
+</footer>
+<script>
+window.__EPISODES__ = [{"id": "hZMlQaXBwC0", "title": "القهوجي حطّ كوباية شاي رابعة وإحنا تلاتة 😱 | رعب #Shorts"}, {"id": "Pi6IWdmKdzM", "title": "الحمّام اللي بقى بيصرّف الماية لفوق 😱 | رعب #Shorts"}, {"id": "BiScsRmhpJk", "title": "الطاحون اللي فضل يطحن والغيط فاضي 😱 | رعب #Shorts"}, {"id": "4ckVKuZLiU0", "title": "الموس اللي حلقت في الهوا وأنا لسه ما قعدتش 😱 | رعب #Shorts"}, {"id": "KXIBfkVLQ_Q", "title": "الكلب اللي فضل ينبح على الباب الفاضي 😱 | رعب #Shorts"}, {"id": "fe5eldftMTI", "title": "الزبون اللي بييجي كل ليلة يشتري نفس الحاجة 😱 | رعب #Shorts"}, {"id": "sG4uZYFKT-k", "title": "المحطة اللي نادت اسمي في الميكروفون وأنا مش مسافر 😱 | رعب #Shorts"}, {"id": "YwfDtFEJdsQ", "title": "التلاجة اللي رجّعت الأكل اللي أكلناه 😱 | رعب #Shorts"}, {"id": "jaKya_3oLpY", "title": "جرس المدرسة اللي رنّ وأنا لوحدي في الفصل 😱 | رعب #Shorts"}, {"id": "0RNwo7nPxKA", "title": "الفرن البلدي اللي خبز رغيف في نص الليل 😱 | رعب #Shorts"}, {"id": "OkptW_3Qa-8", "title": "الميكروباص اللي رجّعني لنفس المكان تلات مرات 😱 | رعب #Shorts"}, {"id": "3EMTA0r6KQ4", "title": "الخطوات اللي على السطوح وأهل البيت نايمين 😱 | رعب #Shorts"}, {"id": "TgfYpk0hhlY", "title": "التلفزيون اللي فتح لوحده على أوضتي 😱 | رعب #Shorts"}, {"id": "H02g4BMGvcg", "title": "السرير اللي بيسخن لوحده الساعة تلاتة 😱 | رعب #Shorts"}, {"id": "dAOjsNtmzzA", "title": "الفزاعة اللي وقفت قدام باب البيت 😱 | رعب #Shorts"}, {"id": "c2BGS8CVTYw", "title": "الكرسي الفاضي اللي في قعدة الشاي 😱 | رعب #Shorts"}, {"id": "a4vbsMDNQVU", "title": "اللي كان بيمشي جنبي على الكوبري من غير ظل 😱 | رعب #Shorts"}, {"id": "3ps3NnIVO4o", "title": "براد الشاي اللي صبّ كوباية لوحده 😱 | رعب #Shorts"}, {"id": "AW1UDQLrcW8", "title": "عربية الكارو اللي وقفت لوحدها قدام بيتنا 😱 | رعب #Shorts"}, {"id": "c9ete9LZZWU", "title": "محوّل الكهربا اللي بدندن اسمي 😱 | رعب #Shorts"}, {"id": "BiAIEYxOdlA", "title": "قعدة على ضوء شمعة وفينا واحد زيادة 😱 | رعب #Shorts"}, {"id": "aWAzj_5-kfM", "title": "المراوح اللي كلها لفت ناحيتي 😱 | رعب #Shorts"}, {"id": "j31GLFb9BJ4", "title": "الموبايل القديم اللي رنّ على رقمي أنا 😱 | رعب #Shorts"}, {"id": "JUvFwd4tANc", "title": "كشك الجرايد اللي طلّع خبر عني بكرة 😱 | رعب #Shorts"}, {"id": "s-a7E4wWqGk", "title": "عربية في الجراج بنفس لوحة عربيتنا 😱 | رعب #Shorts"}, {"id": "0KEQJ2T_UmU", "title": "بياع في سوق الجمعة بعد ما القفلة جت 😱 | رعب #Shorts"}, {"id": "i_hTleylFUc", "title": "مضرب الطوب اللي بيحرق من غير نار 😱 | رعب #Shorts"}, {"id": "J-b5s7bbVwI", "title": "الحنفية اللي بتنقط ماية سخنة من غير سخّان 😱 | رعب #Shorts"}, {"id": "i4qPbDz2t0A", "title": "الميزان اللي وزن كيس فاضي وطبع اسمي 😱 | رعب #Shorts"}, {"id": "wUMKhX7Pf-I", "title": "القميص الزيادة على حبل الغسيل 😱 | رعب #Shorts"}, {"id": "QrWPGvmwnKA", "title": "الطبل اللي كمّل بعد ليلة الحنة 😱 | رعب #Shorts"}, {"id": "zEwI81_pU-w", "title": "العربية اللي طلعت لوحدها على الكوريك 😱 | رعب #Shorts"}, {"id": "H6ysLBUtokQ", "title": "المفتاح اللي فتح باب في الحيطة 😱 | رعب #Shorts"}, {"id": "rwLGIz2lG-o", "title": "الحلاق اللي قفل الحانوت والزبون لسه قاعد 😱 | رعب #Shorts"}, {"id": "dxRW5WXVUzA", "title": "الساقية اللي لفت والترعة ناشفة 😱 | رعب #Shorts"}, {"id": "HpP_gKktbNQ", "title": "الأزايز اللي فضلت مترصّة بعد العزاء 😱 | رعب #Shorts"}, {"id": "-gdVEFZ2q70", "title": "النشارة اللي رسمت خطوات في الورشة 😱 | رعب #Shorts"}, {"id": "OfEsj_IIl18", "title": "الساعة اللي ضربت ساعة مش موجودة 😱 | رعب #Shorts"}, {"id": "yr3cbDcv2tM", "title": "الميكروباص اللي عدّ راكب زيادة 😱 | رعب #Shorts"}, {"id": "TydK8b2gyEc", "title": "الباب اللي الكشاف نوّره في الهوا 😱 | رعب #Shorts"}, {"id": "HCLm6z3obB0", "title": "الجمهور اللي فضل في القهوة بعد الماتش 😱 | رعب #Shorts"}, {"id": "fEBCnTV2Kq8", "title": "الجرّة اللي كانت بتتنفّس على الشباك 😱 | رعب #Shorts"}, {"id": "6OlAv-EdLpw", "title": "كوباية الشاي اللي موقفتش لف 😱 | رعب #Shorts"}, {"id": "aWw5xPkQWrI", "title": "فانوس المولد اللي ظلّه مدّ إيده 😱 | رعب #Shorts"}, {"id": "IRcWbsAGD0k", "title": "الطبق اللي طفى نور المطبخ 😱 | رعب #Shorts"}, {"id": "RKmOjdy5tYY", "title": "الجرس اللي رنّ جوه الشنطة 😱 | رعب #Shorts"}, {"id": "Q1VihEereIg", "title": "الراجل اللي قرب منّي جوه البلاط 😱 | رعب #Shorts"}, {"id": "wNkRti79yYc", "title": "الولد اللي شفته في المنظار 😱 | رعب #Shorts"}, {"id": "xPcJX8KPI4s", "title": "مصنع التلج اللي شفت فيه باب بيتنا 😱 | رعب #Shorts"}, {"id": "R24RcGQEfsQ", "title": "الكرسي اللي محدش شاله بعد الفرح 😱 | رعب #Shorts"}, {"id": "2eg2wrdHCio", "title": "الكورة اللي رجعت لوحدها لنقطة الجزاء 😱 | رعب #Shorts"}, {"id": "-2YfeaH6ILU", "title": "الكتاب اللي رسم اللي هيحصل لي 😱 | رعب #Shorts"}, {"id": "h3wYRO6VCPY", "title": "ماكينة الري اللي اشتغلت والترعة ناشفة 😱 | رعب #Shorts"}, {"id": "QH4SI17HkHY", "title": "عيادة الدكتور اللي ملفي فيها تاريخ بعد النهاردة 😱 | رعب #Shorts"}, {"id": "w4OY--DXMP4", "title": "برج الحمام اللي فوق سطحنا وفيه واحد بيزغرد بصوت جدي 😱 | رعب #Shorts"}, {"id": "a6JxmskO_P4", "title": "المصبغة اللي رجّعت لي قميص مش بتاعي 😱 | رعب #Shorts"}, {"id": "uTEn5v1Imgo", "title": "الموبايل اللي لقينه وفيه صور ليّا وأنا نايم 😱 | رعب #Shorts"}, {"id": "sGqaYRtndAs", "title": "الجزّار اللي عنده طلب باسمي من زمان 😱 | رعب #Shorts"}, {"id": "h5HKLQrZmck", "title": "التليفون الأرضي اللي بيرد بصوتي أنا 😱 | رعب #Shorts"}, {"id": "RlInBdSllQw", "title": "الجبانة اللي فيها قبر مفتوح باسمي 😱 | رعب #Shorts"}, {"id": "u4LZC0RLwPo", "title": "الاستوديو اللي عنده صور ليّا من سنين 😱 | رعب #Shorts"}, {"id": "3Q0Imqk2Ug0", "title": "المعدية اللي ودّتني ساحل مش ساحلنا 😱 | رعب #Shorts"}, {"id": "zrNaWCTs1rI", "title": "الإسكافي اللي طلّع جزمة من رجليّا 😱 | رعب #Shorts"}, {"id": "2au7a-oA0PM", "title": "القطر اللي وقف في محطة سوهاج عشاني أنا بس 😱 | رعب #Shorts"}, {"id": "yEhTDkrgpCU", "title": "السينما القافلة اللي بتعرضني أنا في الفيلم 😱 | رعب #Shorts"}, {"id": "F9autwti33o", "title": "الخياط اللي طلّع بدلة معمولة لعزائي 😱 | رعب #Shorts"}, {"id": "FNW4RS9gFvw", "title": "الفرن البلدي اللي عنده رغيف باسمي من زمان 😱 | رعب #Shorts"}, {"id": "_Tia9wQPeYw", "title": "الشبكة اللي طلّعت شنطة مدرستي من النيل 😱 | رعب #Shorts"}, {"id": "sYwQWJjOI-8", "title": "التوك توك اللي نزّلني قدام بيت مش بيتي 😱 | رعب #Shorts"}, {"id": "0m0E2G93Ew0", "title": "الفصل المقفول اللي في مدرستنا 😱 | رعب #Shorts"}, {"id": "5MHpwELnKCY", "title": "الصيدلية اللي فتحت شباكها ليّ بالليل 😱 | رعب #Shorts"}, {"id": "VrHrRFIoAr0", "title": "عداد الكهربا اللي بيلف لوحده في السلم 😱 | رعب #Shorts"}, {"id": "lW8crwAfLGA", "title": "الشقة المقفولة اللي فوق شقتي 😱 | رعب #Shorts"}, {"id": "o8e6TsGBB-M", "title": "المدرس اللي بيكلّم الكرسي الفاضي 😱 | رعب #Shorts"}, {"id": "1QwoSxxBD6I", "title": "الكشك اللي بيكتب اسمي في دفتره 😱 | رعب #Shorts"}, {"id": "xhlK-DUwCiE", "title": "الخزان اللي على سطح بيتنا بيتكلم من جوه 😱 | رعب #Shorts"}, {"id": "WTex2V4L7D4", "title": "المزلقان اللي بيقفل لوحده كل ليلة 😱 | رعب #Shorts"}, {"id": "8t5h-ugsKPY", "title": "الحلاق اللي عرف اسمي قبل ما أقوله 😱 | رعب #Shorts"}, {"id": "zdYi4GwQnmI", "title": "الطربيزة المحجوزة في المقهى 😱 | رعب #Shorts"}, {"id": "i6TOlWyIOGg", "title": "اللي كان نايم تحت التبن 😱 | رعب #Shorts"}, {"id": "n369xp6B0Zo", "title": "العربية اللي دخلت المغسلة لوحدها 😱 | رعب #Shorts"}, {"id": "dQ5t4gn5gmA", "title": "العربية اللي بتفول كل ليلة 😱 | رعب #Shorts"}, {"id": "E7314A806ls", "title": "الصندوق اللي طلع بمقاسي 😱 | رعب #Shorts"}, {"id": "LACR_FZ5YDo", "title": "الخبط اللي جاني من جوه الدولاب 😱 | رعب #Shorts"}, {"id": "FoFZf-vanWI", "title": "الترعة اللي نادت باسمي 😱 | رعب #Shorts"}, {"id": "VUKA16mLmoc", "title": "الجاكيت اللي رجع بعد سنتين 😱 | رعب #Shorts"}, {"id": "xayFoU-Zfng", "title": "المفتاح اللي فتح باب بيتي 😱 | رعب #Shorts"}, {"id": "EICnzBHhr5M", "title": "صورة البطاقة اللي طلعت مكاني 😱 | رعب #Shorts"}, {"id": "u2yt_TbwVAA", "title": "الموبايل اللي بيرن من غير شريحة 😱 | رعب #Shorts"}, {"id": "2xjdkwgKQRc", "title": "الرغيف اللي طلع باسمي من الفرن 😱 | رعب #Shorts"}, {"id": "LIiwI48GnAY", "title": "الصوت اللي طلع من البير 😱 | رعب #Shorts"}, {"id": "nU6wXqZq0OI", "title": "اللي طلع في شبكة جدي الفجر 😱 | رعب #Shorts"}, {"id": "cGj2InR2sBw", "title": "السرير الرابع في المدينة الجامعية 😱 | رعب #Shorts"}, {"id": "J5sVYzn6jFw", "title": "الغرفة 404 اللي مفيهاش سرير 😱 | رعب #Shorts"}, {"id": "bVwtrjp2wDo", "title": "الصراف اللي طلع فلوس الساعة تلاتة ونص 😱 | رعب #Shorts"}, {"id": "_91ru_zRuCM", "title": "الإيد اللي مسكتني تحت الحاجز 😱 | رعب #Shorts"}, {"id": "eN5DOmQFAIc", "title": "محطة القطر اللي ماتنزلش فيها 😱 | رعب #Shorts"}, {"id": "xzOdEpdgq3Y", "title": "القسم التالت في المصنع 😱 | رعب #Shorts"}, {"id": "0B1tp1Vh_3s", "title": "الفستان اللي ماتلمسهوش 😱 | رعب #Shorts"}, {"id": "ZnBDPD3UN2U", "title": "الراكب اللي قال وديني مقابر الغفير 😱 | رعب #Shorts"}, {"id": "m21Ze4etk8Q", "title": "الست اللي كانت واقفة في ركن أوضة بنتي 😱 | رعب #Shorts"}, {"id": "U_zrAA_i8TI", "title": "الأثر الصغير اللي رجع من البحر لوحده 😱 | رعب #Shorts"}, {"id": "9UN6N7-VNrA", "title": "مكالمة الفيديو اللي صاحبي قالي فيها اوعى تلف 😱 | رعب #Shorts"}, {"id": "eJ0XNqpz_bc", "title": "الأوضة اللي صاحب الشقة قال ماتفتحهاش 😱 | رعب #Shorts"}, {"id": "p-MA9U3SuAg", "title": "بواب العمارة والجرس اللي بيرن الساعة اتنين 😱 | رعب #Shorts"}, {"id": "JqXOSti_aSU", "title": "الزبون اللي جه الصيدلية الساعة ٣ الفجر 😱 | رعب #Shorts"}, {"id": "GGF53_inkn4", "title": "سواق الونش والعربية اللي مفيهاش حد 😱 | رعب #Shorts"}, {"id": "8ZVAWNjYlgE", "title": "الست اللي بتوصل بنتي المدرسة 😱 | رعب #Shorts"}, {"id": "muFY0QbP04k", "title": "الأوردر اللي جه من شقة مقفولة 😱 | رعب #Shorts"}, {"id": "wnH5qTJTgD0", "title": "المصور اللي لقى الست اللابسة أسود في كل صورة 😱 | رعب #Shorts"}, {"id": "9AS1tfjkXSo", "title": "أول شيفت ليلي في المستشفى 😱 | رعب #Shorts"}, {"id": "1HnJZ9ZUoZ8", "title": "الراجل اللي على سطح العمارة المقفولة 😱 | رعب #Shorts"}, {"id": "RshLSpP0fAE", "title": "آخر زبون قبل ما الحلاق يقفل 😱 | رعب #Shorts"}, {"id": "HV6npo8a5ak", "title": "العجوز اللي قعد جنبي في العزاء 😱 | رعب #Shorts"}, {"id": "inqfAY2MskY", "title": "آخر ميكروباص على الطريق الصحراوي 😱 | رعب #Shorts"}, {"id": "9IG07NUKFjo", "title": "رسالة من رقم غريب 😱 | رعب #Shorts"}, {"id": "C3rSnk1wnnE", "title": "الجارة اللي في الدور الرابع 😱 | رعب #Shorts"}, {"id": "JtPsujc5ROw", "title": "4000 ساعة مشاهدة = كام فيديو؟ | حكايات الظلام #Shorts"}, {"id": "EDEOIeRdWTk", "title": "قواعد شغل الأمن في المول المهجور 😱 | رعب #Shorts"}, {"id": "9UB7Be-lwt8", "title": "ألف مشترك محتاج كام فيديو؟ 📈 #Shorts"}, {"id": "NsqVch16hao", "title": "المراية في أوضة جدتي 😱 الجزء الأخير | رعب #Shorts"}, {"id": "kREFRbZztpw", "title": "المراية في أوضة جدتي 😱 الجزء 2 | رعب #Shorts"}, {"id": "nsG1LixFA18", "title": "ازاي تعمل قناة رعب زي دي؟ 6 خطوات #Shorts"}, {"id": "PUppOfpcWEA", "title": "المراية في أوضة جدتي 😱 الجزء 1 | رعب #Shorts"}, {"id": "OzBCBcQsGKs", "title": "ماما ماتت وبتتصل بيا الفجر 😱 | رعب #Shorts"}, {"id": "N5mDQSHmWFY", "title": "حد بيخبط على بابي كل ليلة الساعة ٣ الفجر 😱 | رعب #Shorts"}, {"id": "h85ijxnnh8k", "title": "التليفون اللي بيرن الساعة 3 😱 رعب مصري #Shorts"}, {"id": "cECoMdzQ_Ms", "title": "الأسانسير رقم 13 😱 رعب مصري #Shorts"}];
+window.__COLLS__ = [{"name": "حكايات البيت", "blurb": "البيت اللي فيه حاجة غلط: أوضة، سرير، مراية، باب، سطوح.", "items": [{"id": "Pi6IWdmKdzM", "title": "الحمّام اللي بقى بيصرّف الماية لفوق 😱 | رعب #Shorts"}, {"id": "KXIBfkVLQ_Q", "title": "الكلب اللي فضل ينبح على الباب الفاضي 😱 | رعب #Shorts"}, {"id": "YwfDtFEJdsQ", "title": "التلاجة اللي رجّعت الأكل اللي أكلناه 😱 | رعب #Shorts"}, {"id": "3EMTA0r6KQ4", "title": "الخطوات اللي على السطوح وأهل البيت نايمين 😱 | رعب #Shorts"}, {"id": "TgfYpk0hhlY", "title": "التلفزيون اللي فتح لوحده على أوضتي 😱 | رعب #Shorts"}, {"id": "H02g4BMGvcg", "title": "السرير اللي بيسخن لوحده الساعة تلاتة 😱 | رعب #Shorts"}, {"id": "dAOjsNtmzzA", "title": "الفزاعة اللي وقفت قدام باب البيت 😱 | رعب #Shorts"}, {"id": "AW1UDQLrcW8", "title": "عربية الكارو اللي وقفت لوحدها قدام بيتنا 😱 | رعب #Shorts"}, {"id": "s-a7E4wWqGk", "title": "عربية في الجراج بنفس لوحة عربيتنا 😱 | رعب #Shorts"}, {"id": "H6ysLBUtokQ", "title": "المفتاح اللي فتح باب في الحيطة 😱 | رعب #Shorts"}, {"id": "TydK8b2gyEc", "title": "الباب اللي الكشاف نوّره في الهوا 😱 | رعب #Shorts"}, {"id": "IRcWbsAGD0k", "title": "الطبق اللي طفى نور المطبخ 😱 | رعب #Shorts"}, {"id": "xPcJX8KPI4s", "title": "مصنع التلج اللي شفت فيه باب بيتنا 😱 | رعب #Shorts"}, {"id": "w4OY--DXMP4", "title": "برج الحمام اللي فوق سطحنا وفيه واحد بيزغرد بصوت جدي 😱 | رعب #Shorts"}, {"id": "sYwQWJjOI-8", "title": "التوك توك اللي نزّلني قدام بيت مش بيتي 😱 | رعب #Shorts"}, {"id": "VrHrRFIoAr0", "title": "عداد الكهربا اللي بيلف لوحده في السلم 😱 | رعب #Shorts"}, {"id": "lW8crwAfLGA", "title": "الشقة المقفولة اللي فوق شقتي 😱 | رعب #Shorts"}, {"id": "xhlK-DUwCiE", "title": "الخزان اللي على سطح بيتنا بيتكلم من جوه 😱 | رعب #Shorts"}, {"id": "LACR_FZ5YDo", "title": "الخبط اللي جاني من جوه الدولاب 😱 | رعب #Shorts"}, {"id": "xayFoU-Zfng", "title": "المفتاح اللي فتح باب بيتي 😱 | رعب #Shorts"}, {"id": "cGj2InR2sBw", "title": "السرير الرابع في المدينة الجامعية 😱 | رعب #Shorts"}, {"id": "J5sVYzn6jFw", "title": "الغرفة 404 اللي مفيهاش سرير 😱 | رعب #Shorts"}, {"id": "m21Ze4etk8Q", "title": "الست اللي كانت واقفة في ركن أوضة بنتي 😱 | رعب #Shorts"}, {"id": "eJ0XNqpz_bc", "title": "الأوضة اللي صاحب الشقة قال ماتفتحهاش 😱 | رعب #Shorts"}, {"id": "muFY0QbP04k", "title": "الأوردر اللي جه من شقة مقفولة 😱 | رعب #Shorts"}, {"id": "NsqVch16hao", "title": "المراية في أوضة جدتي 😱 الجزء الأخير | رعب #Shorts"}, {"id": "kREFRbZztpw", "title": "المراية في أوضة جدتي 😱 الجزء 2 | رعب #Shorts"}, {"id": "PUppOfpcWEA", "title": "المراية في أوضة جدتي 😱 الجزء 1 | رعب #Shorts"}, {"id": "N5mDQSHmWFY", "title": "حد بيخبط على بابي كل ليلة الساعة ٣ الفجر 😱 | رعب #Shorts"}]}, {"name": "حكايات الشارع", "blurb": "الميكروباص، المحطة، الطريق، واللي بيمشي وراك في نص الليل.", "items": [{"id": "sG4uZYFKT-k", "title": "المحطة اللي نادت اسمي في الميكروفون وأنا مش مسافر 😱 | رعب #Shorts"}, {"id": "OkptW_3Qa-8", "title": "الميكروباص اللي رجّعني لنفس المكان تلات مرات 😱 | رعب #Shorts"}, {"id": "AW1UDQLrcW8", "title": "عربية الكارو اللي وقفت لوحدها قدام بيتنا 😱 | رعب #Shorts"}, {"id": "s-a7E4wWqGk", "title": "عربية في الجراج بنفس لوحة عربيتنا 😱 | رعب #Shorts"}, {"id": "zEwI81_pU-w", "title": "العربية اللي طلعت لوحدها على الكوريك 😱 | رعب #Shorts"}, {"id": "yr3cbDcv2tM", "title": "الميكروباص اللي عدّ راكب زيادة 😱 | رعب #Shorts"}, {"id": "2au7a-oA0PM", "title": "القطر اللي وقف في محطة سوهاج عشاني أنا بس 😱 | رعب #Shorts"}, {"id": "sYwQWJjOI-8", "title": "التوك توك اللي نزّلني قدام بيت مش بيتي 😱 | رعب #Shorts"}, {"id": "n369xp6B0Zo", "title": "العربية اللي دخلت المغسلة لوحدها 😱 | رعب #Shorts"}, {"id": "dQ5t4gn5gmA", "title": "العربية اللي بتفول كل ليلة 😱 | رعب #Shorts"}, {"id": "eN5DOmQFAIc", "title": "محطة القطر اللي ماتنزلش فيها 😱 | رعب #Shorts"}, {"id": "GGF53_inkn4", "title": "سواق الونش والعربية اللي مفيهاش حد 😱 | رعب #Shorts"}, {"id": "inqfAY2MskY", "title": "آخر ميكروباص على الطريق الصحراوي 😱 | رعب #Shorts"}]}, {"name": "حكايات الشغل", "blurb": "شيفت الليل، الزبون اللي بيرجع، والقهوجي اللي بيعد كوبايات.", "items": [{"id": "hZMlQaXBwC0", "title": "القهوجي حطّ كوباية شاي رابعة وإحنا تلاتة 😱 | رعب #Shorts"}, {"id": "fe5eldftMTI", "title": "الزبون اللي بييجي كل ليلة يشتري نفس الحاجة 😱 | رعب #Shorts"}, {"id": "0RNwo7nPxKA", "title": "الفرن البلدي اللي خبز رغيف في نص الليل 😱 | رعب #Shorts"}, {"id": "s-a7E4wWqGk", "title": "عربية في الجراج بنفس لوحة عربيتنا 😱 | رعب #Shorts"}, {"id": "rwLGIz2lG-o", "title": "الحلاق اللي قفل الحانوت والزبون لسه قاعد 😱 | رعب #Shorts"}, {"id": "xPcJX8KPI4s", "title": "مصنع التلج اللي شفت فيه باب بيتنا 😱 | رعب #Shorts"}, {"id": "FNW4RS9gFvw", "title": "الفرن البلدي اللي عنده رغيف باسمي من زمان 😱 | رعب #Shorts"}, {"id": "8t5h-ugsKPY", "title": "الحلاق اللي عرف اسمي قبل ما أقوله 😱 | رعب #Shorts"}, {"id": "2xjdkwgKQRc", "title": "الرغيف اللي طلع باسمي من الفرن 😱 | رعب #Shorts"}, {"id": "xzOdEpdgq3Y", "title": "القسم التالت في المصنع 😱 | رعب #Shorts"}, {"id": "p-MA9U3SuAg", "title": "بواب العمارة والجرس اللي بيرن الساعة اتنين 😱 | رعب #Shorts"}, {"id": "JqXOSti_aSU", "title": "الزبون اللي جه الصيدلية الساعة ٣ الفجر 😱 | رعب #Shorts"}, {"id": "9AS1tfjkXSo", "title": "أول شيفت ليلي في المستشفى 😱 | رعب #Shorts"}, {"id": "RshLSpP0fAE", "title": "آخر زبون قبل ما الحلاق يقفل 😱 | رعب #Shorts"}]}, {"name": "حكايات المدرسة", "blurb": "الفصل الفاضي، الجرس اللي رن لوحده، والامتحان اللي مش بيخلص.", "items": [{"id": "jaKya_3oLpY", "title": "جرس المدرسة اللي رنّ وأنا لوحدي في الفصل 😱 | رعب #Shorts"}, {"id": "RKmOjdy5tYY", "title": "الجرس اللي رنّ جوه الشنطة 😱 | رعب #Shorts"}, {"id": "-2YfeaH6ILU", "title": "الكتاب اللي رسم اللي هيحصل لي 😱 | رعب #Shorts"}, {"id": "0m0E2G93Ew0", "title": "الفصل المقفول اللي في مدرستنا 😱 | رعب #Shorts"}, {"id": "p-MA9U3SuAg", "title": "بواب العمارة والجرس اللي بيرن الساعة اتنين 😱 | رعب #Shorts"}, {"id": "8ZVAWNjYlgE", "title": "الست اللي بتوصل بنتي المدرسة 😱 | رعب #Shorts"}]}, {"name": "حكايات متفرقة", "blurb": "اللي مقدرناش نحطه في خانة: كل واحدة عالم لوحدها.", "items": [{"id": "BiScsRmhpJk", "title": "الطاحون اللي فضل يطحن والغيط فاضي 😱 | رعب #Shorts"}, {"id": "4ckVKuZLiU0", "title": "الموس اللي حلقت في الهوا وأنا لسه ما قعدتش 😱 | رعب #Shorts"}, {"id": "c2BGS8CVTYw", "title": "الكرسي الفاضي اللي في قعدة الشاي 😱 | رعب #Shorts"}, {"id": "a4vbsMDNQVU", "title": "اللي كان بيمشي جنبي على الكوبري من غير ظل 😱 | رعب #Shorts"}, {"id": "3ps3NnIVO4o", "title": "براد الشاي اللي صبّ كوباية لوحده 😱 | رعب #Shorts"}, {"id": "c9ete9LZZWU", "title": "محوّل الكهربا اللي بدندن اسمي 😱 | رعب #Shorts"}, {"id": "BiAIEYxOdlA", "title": "قعدة على ضوء شمعة وفينا واحد زيادة 😱 | رعب #Shorts"}, {"id": "aWAzj_5-kfM", "title": "المراوح اللي كلها لفت ناحيتي 😱 | رعب #Shorts"}, {"id": "j31GLFb9BJ4", "title": "الموبايل القديم اللي رنّ على رقمي أنا 😱 | رعب #Shorts"}, {"id": "JUvFwd4tANc", "title": "كشك الجرايد اللي طلّع خبر عني بكرة 😱 | رعب #Shorts"}, {"id": "0KEQJ2T_UmU", "title": "بياع في سوق الجمعة بعد ما القفلة جت 😱 | رعب #Shorts"}, {"id": "i_hTleylFUc", "title": "مضرب الطوب اللي بيحرق من غير نار 😱 | رعب #Shorts"}, {"id": "J-b5s7bbVwI", "title": "الحنفية اللي بتنقط ماية سخنة من غير سخّان 😱 | رعب #Shorts"}, {"id": "i4qPbDz2t0A", "title": "الميزان اللي وزن كيس فاضي وطبع اسمي 😱 | رعب #Shorts"}, {"id": "wUMKhX7Pf-I", "title": "القميص الزيادة على حبل الغسيل 😱 | رعب #Shorts"}, {"id": "QrWPGvmwnKA", "title": "الطبل اللي كمّل بعد ليلة الحنة 😱 | رعب #Shorts"}, {"id": "dxRW5WXVUzA", "title": "الساقية اللي لفت والترعة ناشفة 😱 | رعب #Shorts"}, {"id": "HpP_gKktbNQ", "title": "الأزايز اللي فضلت مترصّة بعد العزاء 😱 | رعب #Shorts"}, {"id": "-gdVEFZ2q70", "title": "النشارة اللي رسمت خطوات في الورشة 😱 | رعب #Shorts"}, {"id": "OfEsj_IIl18", "title": "الساعة اللي ضربت ساعة مش موجودة 😱 | رعب #Shorts"}, {"id": "HCLm6z3obB0", "title": "الجمهور اللي فضل في القهوة بعد الماتش 😱 | رعب #Shorts"}, {"id": "fEBCnTV2Kq8", "title": "الجرّة اللي كانت بتتنفّس على الشباك 😱 | رعب #Shorts"}, {"id": "6OlAv-EdLpw", "title": "كوباية الشاي اللي موقفتش لف 😱 | رعب #Shorts"}, {"id": "aWw5xPkQWrI", "title": "فانوس المولد اللي ظلّه مدّ إيده 😱 | رعب #Shorts"}, {"id": "Q1VihEereIg", "title": "الراجل اللي قرب منّي جوه البلاط 😱 | رعب #Shorts"}, {"id": "wNkRti79yYc", "title": "الولد اللي شفته في المنظار 😱 | رعب #Shorts"}, {"id": "R24RcGQEfsQ", "title": "الكرسي اللي محدش شاله بعد الفرح 😱 | رعب #Shorts"}, {"id": "2eg2wrdHCio", "title": "الكورة اللي رجعت لوحدها لنقطة الجزاء 😱 | رعب #Shorts"}, {"id": "h3wYRO6VCPY", "title": "ماكينة الري اللي اشتغلت والترعة ناشفة 😱 | رعب #Shorts"}, {"id": "QH4SI17HkHY", "title": "عيادة الدكتور اللي ملفي فيها تاريخ بعد النهاردة 😱 | رعب #Shorts"}, {"id": "a6JxmskO_P4", "title": "المصبغة اللي رجّعت لي قميص مش بتاعي 😱 | رعب #Shorts"}, {"id": "uTEn5v1Imgo", "title": "الموبايل اللي لقينه وفيه صور ليّا وأنا نايم 😱 | رعب #Shorts"}, {"id": "sGqaYRtndAs", "title": "الجزّار اللي عنده طلب باسمي من زمان 😱 | رعب #Shorts"}, {"id": "h5HKLQrZmck", "title": "التليفون الأرضي اللي بيرد بصوتي أنا 😱 | رعب #Shorts"}, {"id": "RlInBdSllQw", "title": "الجبانة اللي فيها قبر مفتوح باسمي 😱 | رعب #Shorts"}, {"id": "u4LZC0RLwPo", "title": "الاستوديو اللي عنده صور ليّا من سنين 😱 | رعب #Shorts"}, {"id": "3Q0Imqk2Ug0", "title": "المعدية اللي ودّتني ساحل مش ساحلنا 😱 | رعب #Shorts"}, {"id": "zrNaWCTs1rI", "title": "الإسكافي اللي طلّع جزمة من رجليّا 😱 | رعب #Shorts"}, {"id": "yEhTDkrgpCU", "title": "السينما القافلة اللي بتعرضني أنا في الفيلم 😱 | رعب #Shorts"}, {"id": "F9autwti33o", "title": "الخياط اللي طلّع بدلة معمولة لعزائي 😱 | رعب #Shorts"}, {"id": "_Tia9wQPeYw", "title": "الشبكة اللي طلّعت شنطة مدرستي من النيل 😱 | رعب #Shorts"}, {"id": "5MHpwELnKCY", "title": "الصيدلية اللي فتحت شباكها ليّ بالليل 😱 | رعب #Shorts"}, {"id": "o8e6TsGBB-M", "title": "المدرس اللي بيكلّم الكرسي الفاضي 😱 | رعب #Shorts"}, {"id": "1QwoSxxBD6I", "title": "الكشك اللي بيكتب اسمي في دفتره 😱 | رعب #Shorts"}, {"id": "WTex2V4L7D4", "title": "المزلقان اللي بيقفل لوحده كل ليلة 😱 | رعب #Shorts"}, {"id": "zdYi4GwQnmI", "title": "الطربيزة المحجوزة في المقهى 😱 | رعب #Shorts"}, {"id": "i6TOlWyIOGg", "title": "اللي كان نايم تحت التبن 😱 | رعب #Shorts"}, {"id": "E7314A806ls", "title": "الصندوق اللي طلع بمقاسي 😱 | رعب #Shorts"}, {"id": "FoFZf-vanWI", "title": "الترعة اللي نادت باسمي 😱 | رعب #Shorts"}, {"id": "VUKA16mLmoc", "title": "الجاكيت اللي رجع بعد سنتين 😱 | رعب #Shorts"}, {"id": "EICnzBHhr5M", "title": "صورة البطاقة اللي طلعت مكاني 😱 | رعب #Shorts"}, {"id": "u2yt_TbwVAA", "title": "الموبايل اللي بيرن من غير شريحة 😱 | رعب #Shorts"}, {"id": "LIiwI48GnAY", "title": "الصوت اللي طلع من البير 😱 | رعب #Shorts"}, {"id": "nU6wXqZq0OI", "title": "اللي طلع في شبكة جدي الفجر 😱 | رعب #Shorts"}, {"id": "bVwtrjp2wDo", "title": "الصراف اللي طلع فلوس الساعة تلاتة ونص 😱 | رعب #Shorts"}, {"id": "_91ru_zRuCM", "title": "الإيد اللي مسكتني تحت الحاجز 😱 | رعب #Shorts"}, {"id": "0B1tp1Vh_3s", "title": "الفستان اللي ماتلمسهوش 😱 | رعب #Shorts"}, {"id": "ZnBDPD3UN2U", "title": "الراكب اللي قال وديني مقابر الغفير 😱 | رعب #Shorts"}, {"id": "U_zrAA_i8TI", "title": "الأثر الصغير اللي رجع من البحر لوحده 😱 | رعب #Shorts"}, {"id": "9UN6N7-VNrA", "title": "مكالمة الفيديو اللي صاحبي قالي فيها اوعى تلف 😱 | رعب #Shorts"}, {"id": "wnH5qTJTgD0", "title": "المصور اللي لقى الست اللابسة أسود في كل صورة 😱 | رعب #Shorts"}, {"id": "1HnJZ9ZUoZ8", "title": "الراجل اللي على سطح العمارة المقفولة 😱 | رعب #Shorts"}, {"id": "HV6npo8a5ak", "title": "العجوز اللي قعد جنبي في العزاء 😱 | رعب #Shorts"}, {"id": "9IG07NUKFjo", "title": "رسالة من رقم غريب 😱 | رعب #Shorts"}, {"id": "C3rSnk1wnnE", "title": "الجارة اللي في الدور الرابع 😱 | رعب #Shorts"}, {"id": "JtPsujc5ROw", "title": "4000 ساعة مشاهدة = كام فيديو؟ | حكايات الظلام #Shorts"}, {"id": "EDEOIeRdWTk", "title": "قواعد شغل الأمن في المول المهجور 😱 | رعب #Shorts"}, {"id": "9UB7Be-lwt8", "title": "ألف مشترك محتاج كام فيديو؟ 📈 #Shorts"}, {"id": "nsG1LixFA18", "title": "ازاي تعمل قناة رعب زي دي؟ 6 خطوات #Shorts"}, {"id": "OzBCBcQsGKs", "title": "ماما ماتت وبتتصل بيا الفجر 😱 | رعب #Shorts"}, {"id": "h85ijxnnh8k", "title": "التليفون اللي بيرن الساعة 3 😱 رعب مصري #Shorts"}, {"id": "cECoMdzQ_Ms", "title": "الأسانسير رقم 13 😱 رعب مصري #Shorts"}]}];
+</script>
+<script>
+(function(){
+  var DATA = window.__EPISODES__ || [];
+  var views = {
+    home: document.getElementById('view-home'),
+    episodes: document.getElementById('view-episodes'),
+    stories: document.getElementById('view-stories'),
+    services: document.getElementById('view-services'),
+    ep: document.getElementById('view-ep')
+  };
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function thumb(id){return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';}
+  function fdate(d){ if(!d) return ''; var p=d.split('-'); return (+p[2])+' '+MONTHS[(+p[1])-1]+' '+p[0]; }
+  function show(name){
+    for(var k in views){ if(views[k]) views[k].hidden = (k!==name); }
+    var links=document.querySelectorAll('.nav-links a');
+    for(var i=0;i<links.length;i++) links[i].removeAttribute('aria-current');
+    var map={episodes:'#/episodes',stories:'#/stories',services:'#/services',home:'#/'};
+    var cur=document.querySelector('.nav-links a[href="'+(map[name]||'#/')+'"]');
+    if(cur) cur.setAttribute('aria-current','page');
+  }
+  function cardHTML(e,i){
+    var meta = fdate(e.date) || ('حلقة #'+(i+1));
+    return '<a class="card" href="#/ep/'+e.id+'">'+
+      '<div class="card-media"><img src="'+thumb(e.id)+'" alt="'+esc(e.title)+'" loading="lazy" decoding="async" width="480" height="360">'+
+      '<span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>'+
+      '<h3 class="card-title">'+esc(e.title)+'</h3><span class="card-meta">'+esc(meta)+'</span></a>';
+  }
+  function renderEpisodes(){
+    var el = views.episodes;
+    if(el.dataset.done) return;
+    var grid = el.querySelector('.grid');
+    var out='';
+    for(var i=0;i<DATA.length;i++) out += cardHTML(DATA[i], i);
+    grid.innerHTML = out;
+    el.dataset.done='1';
+  }
+  function renderEpisode(id){
+    var idx = -1;
+    for(var i=0;i<DATA.length;i++){ if(DATA[i].id===id){ idx=i; break; } }
+    if(idx<0) return false;
+    var e = DATA[idx];
+    var older = DATA[idx+1], newer = DATA[idx-1];
+    var v = views.ep;
+    var blurb = e.desc ? '<p class="ep-desc">'+esc(e.desc)+'</p>' : '';
+    v.querySelector('.ep-body').innerHTML =
+      '<h1>'+esc(e.title)+'</h1>'+
+      '<div class="tags"><span class="tag">قصة رعب</span><span class="tag">'+esc(fdate(e.date)||'حلقة #'+(idx+1))+'</span><span class="tag">حكايات الظلام</span></div>'+
+      blurb+
+      '<div class="ep-actions">'+
+        '<a class="btn btn-ghost" href="https://www.youtube.com/watch?v='+e.id+'" target="_blank" rel="noopener">شاهد على يوتيوب</a>'+
+        '<button class="btn btn-ghost" id="share-btn" type="button">انسخ رابط الحلقة</button>'+
+      '</div>'+
+      '<div class="ep-nav">'+
+        (older ? '<a href="#/ep/'+older.id+'">→ الحلقة الأقدم</a>' : '<span></span>')+
+        (newer ? '<a href="#/ep/'+newer.id+'">الحلقة الأحدث ←</a>' : '<span></span>')+
+      '</div>';
+    var player = v.querySelector('.player');
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+e.id+'?rel=0&modestbranding=1&playsinline=1" title="'+esc(e.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+    document.title = e.title + ' — حكايات الظلام';
+    var btn = document.getElementById('share-btn');
+    if(btn) btn.addEventListener('click', function(){
+      var url = location.href.split('#')[0] + '#/ep/' + e.id;
+      if(navigator.share){ navigator.share({title:e.title, url:url}).catch(function(){}); return; }
+      navigator.clipboard.writeText(url).then(function(){ btn.textContent='تم نسخ الرابط ✓'; setTimeout(function(){btn.textContent='انسخ رابط الحلقة';},2000); });
+    });
+    return true;
+  }
+  function renderStories(){
+    var el = views.stories;
+    if(el.dataset.done) return;
+    var colls = window.__COLLS__ || [];
+    var host = el.querySelector('.colls');
+    host.innerHTML = colls.map(function(c){
+      return '<article class="coll"><h3>'+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p><ul>'+
+        c.items.map(function(x){return '<li><a href="#/ep/'+x.id+'">'+esc(x.title)+'</a></li>';}).join('')+
+        '</ul><span class="coll-count">'+c.items.length+' قصة</span></article>';
+    }).join('');
+    el.dataset.done='1';
+  }
+  function route(){
+    var h = location.hash || '#/';
+    var m = h.match(/^#\/ep\/([\w-]+)/);
+    var links=document.getElementById('navlinks');
+    if(links) links.classList.remove('open');
+    if(m){
+      if(renderEpisode(m[1])){ show('ep'); }
+      else { renderEpisodes(); show('episodes'); }
+    } else if(/^#\/episodes/.test(h)){ renderEpisodes(); show('episodes'); }
+    else if(/^#\/stories/.test(h)){ renderStories(); show('stories'); }
+    else if(/^#\/services/.test(h)){ show('services'); }
+    else { show('home'); document.title='حكايات الظلام — قصص رعب مصرية كل يوم'; }
+    window.scrollTo(0,0);
+    bindReveals();
+  }
+  window.addEventListener('hashchange', route);
+
+  var burger=document.getElementById('burger'), links2=document.getElementById('navlinks');
+  if(burger){ burger.addEventListener('click', function(){
+    var open = links2.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  }); }
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -8% 0px'}) : null;
+  function bindReveals(){
+    var els=document.querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<els.length;i++){ if(io) io.observe(els[i]); else els[i].classList.add('in'); }
+  }
+  route();
+})();
+</script>
+</body>
+</html>
