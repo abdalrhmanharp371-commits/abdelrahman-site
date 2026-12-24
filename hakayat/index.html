@@ -185,6 +185,45 @@ button.btn{appearance:none}
 .ep-desc{color:#bdb3a7;font-size:1rem;line-height:1.9;margin:0 0 26px;border-inline-start:2px solid rgba(193,18,31,.5);padding-inline-start:16px}
 
 
+
+/* ---------- ordering palette: warm surfaces, one accent ---------- */
+.services{
+  --surface:#171210; --surface-2:#1e1714; --surface-line:rgba(255,236,214,.10);
+  background:linear-gradient(180deg,rgba(193,18,31,.06),rgba(23,18,16,.55) 40%,rgba(23,18,16,.85));
+  border-block:1px solid rgba(255,236,214,.08);
+}
+.services .plan{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--surface-line);
+  box-shadow:inset 0 1px 0 rgba(255,240,222,.05)}
+.services .plan:hover{border-color:rgba(193,18,31,.45);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.services .plan.feature{border-color:rgba(193,18,31,.55);background:linear-gradient(180deg,#241a16,#171110);
+  box-shadow:0 22px 60px rgba(193,18,31,.18),inset 0 1px 0 rgba(255,240,222,.06)}
+.services .plan .price{color:#fbf1e2;text-shadow:0 0 26px rgba(255,206,150,.16)}
+.services .plan .price small{color:#c8b49a}
+.services .plan h3{color:#f6ecdd}
+.services .plan p{color:#c3b3a2}
+.services .plan-list li{color:#cbbcac}
+.services .plan-list li::before{background:rgba(193,18,31,.85)}
+.services .plan-time{color:#9c8b7b}
+.services .badge{background:rgba(193,18,31,.18);border-color:rgba(193,18,31,.45);color:#ffd9c4}
+.flow-wrap{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--surface-line)}
+.flow li{background:#120e0c;border-color:var(--surface-line)}
+.flow li b{color:#f4e9d9}
+.why{background:radial-gradient(600px 240px at 100% 0,rgba(193,18,31,.14),transparent 62%),linear-gradient(180deg,var(--surface-2),var(--surface));
+  border-color:var(--surface-line)}
+.why li{color:#cabbaa}
+.order{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--surface-line)}
+.order .field input,.order .field textarea{background:#100c0a;border-color:rgba(255,236,214,.14);color:#f4ead9}
+.order .field input:focus,.order .field textarea:focus{border-color:rgba(193,18,31,.8);box-shadow:0 0 0 3px rgba(193,18,31,.18)}
+.order .chip span{border-color:rgba(255,236,214,.16);color:#b8a897}
+.order .chip input:checked+span{background:rgba(193,18,31,.24);border-color:rgba(193,18,31,.7);color:#fff}
+.order-out pre{background:#100c0a;border-color:rgba(255,236,214,.12)}
+.cta-band{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:26px;
+  border:1px solid rgba(193,18,31,.35);border-radius:18px;padding:clamp(20px,4vw,30px);
+  background:linear-gradient(180deg,rgba(193,18,31,.14),rgba(23,18,16,.9))}
+.cta-band strong{display:block;font-family:var(--display);font-size:1.35rem;color:#fbf1e2}
+.cta-band span{display:block;color:#c3b3a2;font-size:.9rem;margin-top:4px}
+@media(max-width:560px){.cta-band .btn{width:100%;justify-content:center}}
+
 /* ---------- motion ---------- */
 @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .view.enter{animation:viewIn .42s cubic-bezier(.22,.8,.28,1) both}
@@ -217,6 +256,22 @@ button.btn{appearance:none}
   border:1px solid rgba(193,18,31,.35);border-radius:16px;padding:18px 20px;background:linear-gradient(180deg,rgba(193,18,31,.10),transparent)}
 .ep-cta strong{display:block;font-family:var(--display);font-size:1.12rem}
 .ep-cta span{display:block;color:var(--ash);font-size:.85rem;margin-top:4px}
+
+
+.flow-wrap{margin-top:34px;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,30px);background:rgba(255,255,255,.02)}
+.flow-wrap h3{font-size:1.22rem;margin-bottom:16px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr);gap:16px}}
+.flow li{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:14px;background:#0a0810}
+.flow li b{font-size:.98rem;color:var(--bone);font-weight:600}
+.flow li span:last-child{font-size:.86rem;color:var(--ash);line-height:1.7}
+.step-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(193,18,31,.18);
+  border:1px solid rgba(193,18,31,.5);color:#ffd7d7;font-size:.8rem;font-family:var(--body)}
+.plan-time{display:block;font-size:.8rem;color:var(--ash-2);margin-top:2px}
+.opt{color:var(--ash-2);font-size:.8rem;font-weight:400}
+.order-hint{color:#d9cfc2;font-size:.88rem;margin:0;background:rgba(193,18,31,.10);border:1px solid rgba(193,18,31,.3);
+  border-radius:10px;padding:10px 12px;line-height:1.7}
+.order-wrap{margin-top:10px}
 
 /* ---------- order form ---------- */
 .order{max-width:640px;margin:44px auto 0;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);
@@ -313,7 +368,7 @@ button.btn{appearance:none}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="sec-num">٠١ — الخدمات</span>
+          <span class="sec-num">٠١ — الخدمات والطلبات</span>
           <h2>عايز قصة رعب لقناتك؟</h2>
           <p>أنا بكتب الرعب اللي بيتفرج عليه، وبجهّز الحلقة كاملة من غير ما تحتاج حد غيري.</p>
         </div>
@@ -321,39 +376,36 @@ button.btn{appearance:none}
       </div>
       <div class="plans">
         <article class="plan">
+          
           <h3>سكريبت رعب</h3>
           <div class="price">150 <small>ج.م</small></div>
           <p>قصة كاملة جاهزة للتصوير: افتتاحية من أول ثانية، حبكة، وآخر سطر يفضل في دماغ المشاهد.</p>
-          <ul class="plan-list">
-            <li>سكريبت كامل بالعامية المصرية</li>
-            <li>مقاس على فيديو قصير (دقيقة تقريباً)</li>
-            <li>تعديل واحد مجاني بعد التسليم</li>
-          </ul>
+          <ul class="plan-list"><li>سكريبت كامل بالعامية المصرية</li><li>مقاس على فيديو قصير (دقيقة تقريباً)</li><li>تعديل واحد مجاني بعد التسليم</li></ul>
+          <span class="plan-time">التسليم: الميعاد بنتفق عليه في أول رسالة قبل ما أبدأ</span>
           <a class="btn btn-ghost" href="#/services" data-svc="script">اطلب سكريبت</a>
         </article>
-        <article class="plan">
+<article class="plan">
+          
           <h3>تغليف الحلقة</h3>
           <div class="price">75 <small>ج.م</small></div>
           <p>عنوان + صورة مصغرة (ثمبنيل) للحلقة، مصممين على مقاس يوتيوب وموبايل.</p>
-          <ul class="plan-list">
-            <li>عنوان بيكسب أول ثانية</li>
-            <li>ثمبنيل جاهز للرفع</li>
-            <li>نسخة تانية لو العنوان مش عاجبك</li>
-          </ul>
+          <ul class="plan-list"><li>عنوان بيكسب أول ثانية</li><li>ثمبنيل جاهز للرفع</li><li>نسخة تانية لو العنوان مش عاجبك</li></ul>
+          <span class="plan-time">التسليم: الميعاد بنتفق عليه في أول رسالة قبل ما أبدأ</span>
           <a class="btn btn-ghost" href="#/services" data-svc="pack">اطلب تغليف</a>
         </article>
-        <article class="plan feature">
+<article class="plan feature">
           <span class="badge">الأكثر طلباً</span>
           <h3>السكريبت + التغليف</h3>
           <div class="price">200 <small>ج.م</small></div>
           <p>الباقة الكاملة: القصة والتغليف مع بعض، بسعر أقل من الاتنين لوحدهم.</p>
-          <ul class="plan-list">
-            <li>سكريبت كامل</li>
-            <li>عنوان + ثمبنيل</li>
-            <li>توفير 25 ج.م عن السعر المفرد</li>
-          </ul>
+          <ul class="plan-list"><li>سكريبت كامل</li><li>عنوان + ثمبنيل</li><li>توفير 25 ج.م عن السعر المفرد</li></ul>
+          <span class="plan-time">التسليم: الميعاد بنتفق عليه في أول رسالة قبل ما أبدأ</span>
           <a class="btn btn-primary" href="#/services" data-svc="both">اطلب الباقة</a>
         </article>
+      </div>
+      <div class="flow-wrap reveal">
+        <h3>إزاي بيتم الطلب</h3>
+        <ol class="flow"><li><span class="step-n">١</span><b>اختار الخدمة</b><span>سكريبت، تغليف، ولا الاتنين مع بعض.</span></li><li><span class="step-n">٢</span><b>اكتب تفاصيلك</b><span>اسمك، طريقة تواصل، القناة أو الصفحة، وفكرة القصة.</span></li><li><span class="step-n">٣</span><b>جهّز الطلب</b><span>الموقع بيجهّز الطلب وبياخده لك على الحافظة.</span></li><li><span class="step-n">٤</span><b>ابعته على تليجرام</b><span>تفتح المحادثة، تلصق الطلب، وأنا برد عليك وأتفق معاك على الميعاد.</span></li></ol>
       </div>
       <div class="why reveal">
         <h3>ليه تطلب مني</h3>
@@ -365,7 +417,13 @@ button.btn{appearance:none}
         </ul>
         <a class="btn btn-primary" href="#/services">اطلب دلوقتي</a>
       </div>
-      <p class="note">الطلب والرد على تليجرام. الدفع فودافون كاش.</p>
+      <div class="cta-band reveal">
+        <div>
+          <strong>جاهز تطلب؟</strong>
+          <span>اختار الخدمة وابعت الطلب في دقيقة على تليجرام.</span>
+        </div>
+        <a class="btn btn-primary" href="#/services">اطلب دلوقتي</a>
+      </div>
     </div>
   </section>
 
@@ -497,39 +555,60 @@ button.btn{appearance:none}
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="sec-num">الخدمات</span>
-            <h2>خدمات حكايات الظلام</h2>
-            <p>سكريبتات رعب وتغليف حلقات، لأصحاب القنوات اللي بتبدأ.</p>
+            <span class="sec-num">الخدمات والطلبات</span>
+            <h2>اطلب قصة أو تغليف</h2>
+            <p>اختار الخدمة، وابعت الطلب على تليجرام في دقيقة.</p>
           </div>
         </div>
         <div class="plans">
           <article class="plan">
-            <h3>سكريبت رعب</h3>
-            <div class="price">150 <small>ج.م</small></div>
-            <p>قصة كاملة جاهزة للتصوير: افتتاحية من أول ثانية، حبكة، وآخر سطر يفضل في دماغ المشاهد.</p>
-            <a class="btn btn-ghost" href="#/services" data-svc="script">اطلب سكريبت</a>
-          </article>
-          <article class="plan">
-            <h3>تغليف الحلقة</h3>
-            <div class="price">75 <small>ج.م</small></div>
-            <p>عنوان + صورة مصغرة (ثمبنيل) للحلقة، مصممين على مقاس يوتيوب وموبايل.</p>
-            <a class="btn btn-ghost" href="#/services" data-svc="pack">اطلب تغليف</a>
-          </article>
-          <article class="plan feature">
-            <span class="badge">الأكثر طلباً</span>
-            <h3>السكريبت + التغليف</h3>
-            <div class="price">200 <small>ج.م</small></div>
-            <p>الباقة الكاملة: القصة والتغليف مع بعض، بسعر أقل من الاتنين لوحدهم.</p>
-            <a class="btn btn-primary" href="#/services" data-svc="both">اطلب الباقة</a>
-          </article>
+          
+          <h3>سكريبت رعب</h3>
+          <div class="price">150 <small>ج.م</small></div>
+          <p>قصة كاملة جاهزة للتصوير: افتتاحية من أول ثانية، حبكة، وآخر سطر يفضل في دماغ المشاهد.</p>
+          <ul class="plan-list"><li>سكريبت كامل بالعامية المصرية</li><li>مقاس على فيديو قصير (دقيقة تقريباً)</li><li>تعديل واحد مجاني بعد التسليم</li></ul>
+          <span class="plan-time">التسليم: الميعاد بنتفق عليه في أول رسالة قبل ما أبدأ</span>
+          <a class="btn btn-ghost" href="#/services" data-svc="script">اطلب سكريبت</a>
+        </article>
+<article class="plan">
+          
+          <h3>تغليف الحلقة</h3>
+          <div class="price">75 <small>ج.م</small></div>
+          <p>عنوان + صورة مصغرة (ثمبنيل) للحلقة، مصممين على مقاس يوتيوب وموبايل.</p>
+          <ul class="plan-list"><li>عنوان بيكسب أول ثانية</li><li>ثمبنيل جاهز للرفع</li><li>نسخة تانية لو العنوان مش عاجبك</li></ul>
+          <span class="plan-time">التسليم: الميعاد بنتفق عليه في أول رسالة قبل ما أبدأ</span>
+          <a class="btn btn-ghost" href="#/services" data-svc="pack">اطلب تغليف</a>
+        </article>
+<article class="plan feature">
+          <span class="badge">الأكثر طلباً</span>
+          <h3>السكريبت + التغليف</h3>
+          <div class="price">200 <small>ج.م</small></div>
+          <p>الباقة الكاملة: القصة والتغليف مع بعض، بسعر أقل من الاتنين لوحدهم.</p>
+          <ul class="plan-list"><li>سكريبت كامل</li><li>عنوان + ثمبنيل</li><li>توفير 25 ج.م عن السعر المفرد</li></ul>
+          <span class="plan-time">التسليم: الميعاد بنتفق عليه في أول رسالة قبل ما أبدأ</span>
+          <a class="btn btn-primary" href="#/services" data-svc="both">اطلب الباقة</a>
+        </article>
         </div>
-        <p class="note">الطلب والرد على تليجرام. الدفع فودافون كاش.</p>
-
-        <form class="order" id="order-form" novalidate>
+        <div class="flow-wrap">
+          <h3>إزاي بيتم الطلب</h3>
+          <ol class="flow"><li><span class="step-n">١</span><b>اختار الخدمة</b><span>سكريبت، تغليف، ولا الاتنين مع بعض.</span></li><li><span class="step-n">٢</span><b>اكتب تفاصيلك</b><span>اسمك، طريقة تواصل، القناة أو الصفحة، وفكرة القصة.</span></li><li><span class="step-n">٣</span><b>جهّز الطلب</b><span>الموقع بيجهّز الطلب وبياخده لك على الحافظة.</span></li><li><span class="step-n">٤</span><b>ابعته على تليجرام</b><span>تفتح المحادثة، تلصق الطلب، وأنا برد عليك وأتفق معاك على الميعاد.</span></li></ol>
+        </div>
+        <div class="why reveal">
+        <h3>ليه تطلب مني</h3>
+        <ul>
+          <li><b>128 قصة</b> منشورة على قناتي، كل واحدة كتبتها ونفّذتها من الأول للآخر.</li>
+          <li><b>نماذج تسمعها بنفسك</b> قبل ما تطلب: <a href="#/ep/hZMlQaXBwC0">القهوجي حطّ كوباية شاي رابعة وإحنا تلاتة</a>، <a href="#/ep/Pi6IWdmKdzM">الحمّام اللي بقى بيصرّف الماية لفوق</a>.</li>
+          <li><b>شغل على مقاس قناتك</b>: مش سكريبت جاهز بيتباع لأكتر من حد، كل طلب بيتكتب لصاحبه.</li>
+          <li><b>التسليم على تليجرام</b>، والدفع فودافون كاش، والميعاد بنتفق عليه قبل ما أبدأ.</li>
+        </ul>
+        <a class="btn btn-primary" href="#/services">اطلب دلوقتي</a>
+      </div>
+        <div class="order-wrap" id="order">
+          <form class="order" id="order-form" novalidate>
           <div class="order-head">
             <span class="sec-num">الطلب</span>
             <h3>اطلب الخدمة</h3>
-            <p>اختار الخدمة، اكتب تفاصيلك، والطلب بيتجهز هنا جاهز تبعته على تليجرام.</p>
+            <p>اختار الخدمة واكتب تفاصيلك، والموقع بيجهّز الطلب وبتنسخه وتبعته لنا على تليجرام.</p>
           </div>
           <div class="field">
             <label>الخدمة</label>
@@ -544,10 +623,10 @@ button.btn{appearance:none}
             <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك">
             <em class="err" data-for="name"></em>
           </div>
-          <div class="field" data-field="phone">
-            <label for="f-phone">رقم للتواصل</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
-            <em class="err" data-for="phone"></em>
+          <div class="field" data-field="contact">
+            <label for="f-contact">تليجرام أو رقم للتواصل</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="off" placeholder="@username أو 01xxxxxxxxx">
+            <em class="err" data-for="contact"></em>
           </div>
           <div class="field" data-field="channel">
             <label for="f-channel">القناة أو الصفحة</label>
@@ -559,17 +638,24 @@ button.btn{appearance:none}
             <textarea id="f-idea" name="idea" rows="4" placeholder="احكي الفكرة في سطرين: المكان، الحاجة الغريبة، والنهاية اللي في دماغك."></textarea>
             <em class="err" data-for="idea"></em>
           </div>
+          <div class="field" data-field="deadline">
+            <label for="f-deadline">ميعاد محتاجه فيه؟ <span class="opt">(اختياري)</span></label>
+            <input id="f-deadline" name="deadline" type="text" placeholder="مثال: محتاجه قبل 5 يناير">
+            <em class="err" data-for="deadline"></em>
+          </div>
           <button class="btn btn-primary" type="submit">جهّز الطلب</button>
           <p class="note">مفيش أي بيانات بتتخزن على الموقع. الطلب بيتجهز هنا، وبتنسخه وتبعته لنا على تليجرام.</p>
           <div class="order-out" id="order-out" hidden>
             <h4>الطلب جاهز — دي النسخة اللي هتتبعت</h4>
+            <p class="order-hint" id="order-hint">الطلب اتنسخ لوحده: افتح تليجرام، الصقه في المحادثة، وابعته.</p>
             <pre id="order-text"></pre>
             <div class="order-actions">
-              <a class="btn btn-ghost" id="order-wa" href="#" target="_blank" rel="noopener">افتح المحادثة</a>
+              <a class="btn btn-primary" id="order-wa" href="https://t.me/HYV09" target="_blank" rel="noopener">افتح تليجرام والصق الطلب</a>
               <button class="btn btn-ghost" type="button" id="order-copy">انسخ الطلب</button>
             </div>
           </div>
         </form>
+        </div>
       </div>
     </section>
   </div>
@@ -747,7 +833,7 @@ window.__COLLS__ = [{"name": "حكايات البيت", "blurb": "البيت ا�
      One switch decides where an order goes; nothing else in the page knows the destination.
        kind:'telegram' + handle  -> https://t.me/<handle>   (customer pastes the copied summary)
        kind:'whatsapp' + phone   -> https://wa.me/<phone>?text=<summary> (summary prefilled) */
-  var CONTACT = { kind:'telegram', handle:'', phone:'' };
+  var CONTACT = { kind:'telegram', handle:'HYV09', phone:'' };
 
   var SERVICES={
     script:{label:'سكريبت رعب', price:'150 ج.م'},
@@ -767,6 +853,7 @@ window.__COLLS__ = [{"name": "حكايات البيت", "blurb": "البيت ا�
         pre=document.getElementById('order-text'),
         send=document.getElementById('order-wa'),
         copyBtn=document.getElementById('order-copy'),
+        hint=document.getElementById('order-hint'),
         lastMessage='';
 
     function setErr(field,msg){
@@ -786,17 +873,19 @@ window.__COLLS__ = [{"name": "حكايات البيت", "blurb": "البيت ا�
 
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var name=val('name'), phone=val('phone'), channel=val('channel'), idea=val('idea');
+      var name=val('name'), contact=val('contact'), channel=val('channel'), idea=val('idea'), deadline=val('deadline');
       var svc=form.querySelector('input[name="svc"]:checked');
       var ok=true, firstBad=null;
       function fail(f,msg){ if(!setErr(f,msg) && !firstBad) firstBad=f; ok=false; }
 
       if(name.length<2) fail('name','اكتب اسمك (حرفين على الأقل).'); else setErr('name','');
-      var d=digits(phone);
-      if(!/^(20|0)?1[0-9]{9}$/.test(d)) fail('phone','رقم تواصل صحيح، مثال: 01012345678.');
-      else setErr('phone','');
+      var d=digits(contact), handle=(contact||'').replace(/^https?:\/\/t\.me\//i,'').trim();
+      if(/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(handle)){ setErr('contact',''); }
+      else if(/^(20|0)?1[0-9]{9}$/.test(d)){ setErr('contact',''); }
+      else { fail('contact','اكتب يوزر تليجرام (@username) أو رقم موبايل مصري صحيح.'); }
       if(channel.length<2) fail('channel','اكتب اسم القناة أو لينك الصفحة.'); else setErr('channel','');
       if(idea.length<10) fail('idea','اكتب فكرتك في سطرين على الأقل.'); else setErr('idea','');
+      if(deadline.length>60) fail('deadline','الميعاد طويل أوي، اكتبه في سطر قصير.'); else setErr('deadline','');
 
       if(!ok){
         var bad=form.querySelector('[data-field="'+firstBad+'"] input, [data-field="'+firstBad+'"] textarea');
@@ -810,8 +899,9 @@ window.__COLLS__ = [{"name": "حكايات البيت", "blurb": "البيت ا�
         '————————————' + '\n' +
         'الخدمة: ' + s.label + ' — ' + s.price + '\n' +
         'الاسم: ' + name + '\n' +
-        'رقم التواصل: ' + phone + '\n' +
+        'التواصل: ' + contact + '\n' +
         'القناة أو الصفحة: ' + channel + '\n' +
+        (deadline ? ('الميعاد المطلوب: ' + deadline + '\n') : '') +
         '————————————' + '\n' +
         'الفكرة:' + '\n' + idea;
 
@@ -820,12 +910,18 @@ window.__COLLS__ = [{"name": "حكايات البيت", "blurb": "البيت ا�
       var link=contactLink(lastMessage);
       if(link){
         send.setAttribute('href',link);
-        send.textContent = CONTACT.kind==='telegram' ? 'افتح تليجرام' : 'افتح واتساب';
+        send.textContent = CONTACT.kind==='telegram' ? 'افتح تليجرام والصق الطلب' : 'افتح واتساب';
         send.hidden=false;
-        copyText(lastMessage,function(){});
+        copyText(lastMessage,function(){
+          if(hint) hint.textContent = CONTACT.kind==='telegram'
+            ? 'الطلب اتنسخ. افتح تليجرام، الصقه في المحادثة، وابعته.'
+            : 'الطلب اتنسخ وفتحنا المحادثة. دوس إرسال.';
+        });
+        if(hint) hint.textContent = 'بنجهّز الطلب…';
         window.open(link,'_blank','noopener');
       } else {
         send.hidden=true;
+        if(hint) hint.textContent='الطلب اتنسخ. ابعته لنا على تليجرام.';
         copyText(lastMessage,function(){});
       }
       out.scrollIntoView({behavior:'smooth',block:'nearest'});
