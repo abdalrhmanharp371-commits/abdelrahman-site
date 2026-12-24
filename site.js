@@ -98,14 +98,18 @@
   });
 
   /* ---------- contact config: single source of truth ---------- */
+  var tgUser = String(CFG.telegram || '').replace(/^@/, '').trim();
   var waNumber = String(CFG.whatsapp || '').replace(/[^0-9]/g, '');
+  function tgLink() {
+    return 'https://t.me/' + encodeURIComponent(tgUser);
+  }
   function waLink(text) {
     return 'https://wa.me/' + waNumber + (text ? '?text=' + encodeURIComponent(text) : '');
   }
-  if (waNumber) {
+  if (tgUser || waNumber) {
     $$('[data-wa]').forEach(function (a) {
       var pre = a.getAttribute('data-wa-text') || '';
-      a.setAttribute('href', waLink(pre));
+      a.setAttribute('href', tgUser ? tgLink() : waLink(pre));
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener');
       a.classList.remove('is-hidden');
@@ -211,6 +215,10 @@
         var subject = 'رسالة من موقع ' + (CFG.owner || '');
         window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         if (status) status.textContent = 'فتحنا برنامج الإيميل عندك، ابعته من هناك.';
+      } else if (tgUser) {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(body); }
+        window.open(tgLink(), '_blank', 'noopener');
+        if (status) status.textContent = 'نسخنا رسالتك وفتحنا تليجرام — الصقها في المحادثة وابعتها.';
       } else if (waNumber) {
         window.open(waLink(body), '_blank', 'noopener');
         if (status) status.textContent = 'فتحنا واتساب برسالتك جاهزة، دوس إرسال.';
