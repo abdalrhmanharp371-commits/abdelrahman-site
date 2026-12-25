@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تسجيل الدخول — حكايات الظلام</title>
-<meta name="description" content="صفحة الدخول وإنشاء حساب على موقع حكايات الظلام.">
+<meta name="description" content="تسجيل الدخول على موقع حكايات الظلام بحساب تليجرام.">
 <meta name="theme-color" content="#07060a">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,48 +34,43 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(420px 220px at 50% 0,rgba(193,18,31,.35),transparent 70%);
   animation:glow 9s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.55}50%{opacity:.95}}
-.head{position:relative;padding:30px 24px 18px;text-align:center}
-.mark{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.16rem}
+.head{position:relative;padding:30px 24px 16px;text-align:center}
+.mark{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.16rem;color:var(--bone);text-decoration:none}
 .mark svg{width:24px;height:24px;color:var(--blood);filter:drop-shadow(0 0 10px rgba(193,18,31,.6))}
 .head h1{font-family:var(--display);font-size:1.85rem;margin:16px 0 6px;line-height:1.3}
 .head p{color:var(--ash);font-size:.9rem;margin:0}
-.banner{position:relative;margin:0 24px 6px;border:1px solid rgba(193,18,31,.4);background:rgba(193,18,31,.12);
-  border-radius:12px;padding:11px 13px;font-size:.82rem;line-height:1.7;color:#f0d9cf}
-.banner b{color:#fff}
-.tabs{position:relative;display:flex;gap:6px;margin:18px 24px 0;padding:5px;border:1px solid var(--line);border-radius:100px;background:#100c0a}
-.tabs button{flex:1;border:0;background:transparent;color:var(--ash);font-family:var(--body);font-size:.92rem;padding:10px 0;
-  border-radius:100px;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
-.tabs button[aria-selected="true"]{background:linear-gradient(180deg,#d4192a,#9c0f1a);color:#fff;box-shadow:0 10px 26px rgba(193,18,31,.35)}
-form{position:relative;padding:20px 24px 26px;display:grid;gap:14px}
-.field{display:grid;gap:7px}
-.field label{font-size:.86rem;color:#cfc6ba}
-.field .box{position:relative}
-.field input{width:100%;background:#100c0a;border:1px solid rgba(255,236,214,.14);border-radius:12px;color:var(--bone);
-  font-family:var(--body);font-size:1rem;padding:13px 14px;transition:border-color .25s,box-shadow .25s,background .25s}
-.field input:focus{outline:none;border-color:rgba(193,18,31,.8);box-shadow:0 0 0 3px rgba(193,18,31,.18);background:#140f0d}
-.field input::placeholder{color:#6b635b}
-.field.bad input{border-color:rgba(255,77,77,.75)}
-.err{color:#ff8f8f;font-size:.79rem;font-style:normal;min-height:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--ash)}
-.row a{color:#e6d6c8;text-decoration:none;border-bottom:1px solid rgba(193,18,31,.55)}
+.body{position:relative;padding:8px 24px 26px;display:grid;gap:14px}
+.state{display:grid;gap:14px;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tg-slot{min-height:48px;display:grid;place-items:center}
+.tg-slot iframe{border-radius:12px!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border-radius:100px;border:1px solid transparent;
-  font-family:var(--body);font-size:.98rem;font-weight:500;cursor:pointer;transition:transform .2s,box-shadow .28s,filter .28s;width:100%}
+  font-family:var(--body);font-size:.98rem;font-weight:500;cursor:pointer;transition:transform .2s,box-shadow .28s,filter .28s;width:100%;text-decoration:none}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:linear-gradient(180deg,#d4192a,#9c0f1a);color:#fff;box-shadow:0 14px 36px rgba(193,18,31,.34)}
 .btn-primary:hover{filter:brightness(1.06);box-shadow:0 18px 44px rgba(193,18,31,.45)}
 .btn-ghost{background:transparent;border-color:rgba(255,236,214,.16);color:var(--bone)}
 .btn-ghost:hover{border-color:rgba(193,18,31,.5);background:rgba(193,18,31,.10)}
-.btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
-.alt{display:grid;gap:10px;margin-top:2px}
-.sep{display:flex;align-items:center;gap:10px;color:var(--ash-2);font-size:.78rem;margin:4px 0}
-.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
-.status{font-size:.86rem;min-height:1.2em;color:var(--ash)}
-.status.ok{color:#8fe3a6}
+.note{color:var(--ash-2);font-size:.8rem;line-height:1.8;margin:0;text-align:center}
+.warn{border:1px solid rgba(193,18,31,.42);background:rgba(193,18,31,.12);border-radius:12px;padding:12px 14px;
+  font-size:.83rem;line-height:1.8;color:#f0d9cf;margin:0}
+.warn b{color:#fff}
+.user{display:grid;gap:12px;justify-items:center;text-align:center;padding:6px 0 2px}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:1px solid rgba(193,18,31,.5);
+  box-shadow:0 0 0 4px rgba(193,18,31,.12),0 14px 34px rgba(0,0,0,.5);background:#100c0a}
+.avatar.ph{display:grid;place-items:center;font-family:var(--display);font-size:1.8rem;color:#f3e5d6}
+.user b{font-size:1.12rem;font-weight:600;color:#fbf1e2}
+.user .handle{color:var(--ash);font-size:.88rem;direction:ltr}
+.status{font-size:.86rem;min-height:1.2em;color:var(--ash);text-align:center}
 .status.bad{color:#ff8f8f}
+.status.ok{color:#8fe3a6}
 .foot{text-align:center;padding:0 24px 24px;color:var(--ash-2);font-size:.8rem}
 .foot a{color:#cfc0b2;text-decoration:none;border-bottom:1px solid rgba(193,18,31,.5)}
 .hidden{display:none!important}
-@media (prefers-reduced-motion: reduce){.card,.card::before,.grain{animation:none!important}}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;
+  animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.card,.card::before,.grain,.state,.spin{animation:none!important}}
 </style>
 </head>
 <body>
@@ -86,138 +81,148 @@ form{position:relative;padding:20px 24px 26px;display:grid;gap:14px}
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 15.2A8.6 8.6 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.6" cy="7.4" r="1.25" fill="currentColor"/></svg>
       <span>حكايات الظلام</span>
     </a>
-    <h1 id="auth-title">تسجيل الدخول</h1>
-    <p id="auth-sub">ادخل على حسابك، أو اعمل حساب جديد في نفس المكان.</p>
+    <h1 id="title">تسجيل الدخول</h1>
+    <p id="sub">ادخل بحساب تليجرام، وكل حاجة تبقى باسمك.</p>
   </div>
 
-  <p class="banner" role="status">
-    <b>الحسابات لسه مش مفتوحة.</b> الصفحة دي جاهزة وشكلها نهائي، بس التسجيل نفسه مش متاح لحد ما نوصّل خدمة الحسابات.
-  </p>
+  <div class="body">
+    <!-- signed out -->
+    <section class="state" id="state-out">
+      <div class="tg-slot" id="tg-slot"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <p class="warn hidden" id="warn" role="status"></p>
+      <p class="note">بنسجّل هوية تليجرام بس: اسمك وصورتك ومعرّف حسابك. مفيش إيميل، مفيش كلمة سر، ومفيش أي بيانات تانية.<br>الحساب لسه مش بيحفظ طلبات ولا تاريخ — ده هيتضاف بعدين.</p>
+    </section>
 
-  <div class="tabs" role="tablist" aria-label="دخول أو حساب جديد">
-    <button id="tab-in" role="tab" aria-selected="true" aria-controls="panel-in" type="button">دخول</button>
-    <button id="tab-up" role="tab" aria-selected="false" aria-controls="panel-up" type="button">حساب جديد</button>
+    <!-- signing in -->
+    <section class="state hidden" id="state-loading">
+      <p class="status"><span class="spin" aria-hidden="true"></span> بنتأكد من تليجرام…</p>
+    </section>
+
+    <!-- signed in -->
+    <section class="state hidden" id="state-in">
+      <div class="user">
+        <img class="avatar" id="u-pic" alt="" hidden>
+        <div class="avatar ph" id="u-pic-ph" aria-hidden="true"></div>
+        <b id="u-name">—</b>
+        <span class="handle" id="u-handle"></span>
+      </div>
+      <p class="note">انت داخل بحساب تليجرام. الحساب لسه مش بيحفظ طلبات ولا تاريخ.</p>
+      <button class="btn btn-ghost" id="logout" type="button">خروج</button>
+      <p class="status" id="status-in" aria-live="polite"></p>
+    </section>
+
+    <!-- telegram widget not configured yet -->
+    <section class="state hidden" id="state-unconfigured">
+      <p class="warn"><b>تسجيل الدخول مش شغال على النطاق ده لسه.</b><br>
+      تليجرام بيرفض النطاق لحد ما صاحب البوت يضيفه بأمر <span dir="ltr">/setdomain</span> في BotFather.
+      أول ما يتضاف، الزرار هيفتح ويشتغل على طول من غير أي تعديل تاني.</p>
+      <a class="btn btn-primary" href="index.html#/services">اطلب خدمة من غير حساب</a>
+    </section>
   </div>
 
-  <form id="form-in" novalidate>
-    <div class="field" data-f="email">
-      <label for="in-email">الإيميل</label>
-      <div class="box"><input id="in-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
-      <em class="err" data-for="email"></em>
-    </div>
-    <div class="field" data-f="pass">
-      <label for="in-pass">كلمة السر</label>
-      <div class="box"><input id="in-pass" name="pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-      <em class="err" data-for="pass"></em>
-    </div>
-    <div class="row"><span>لسه معندكش حساب؟</span><a href="#" id="go-up">اعمل حساب</a></div>
-    <button class="btn btn-primary" type="submit" disabled>دخول</button>
-    <div class="sep">أو</div>
-    <div class="alt">
-      <button class="btn btn-ghost" type="button" id="tg-login" disabled>الدخول بتليجرام</button>
-      <button class="btn btn-ghost" type="button" id="gg-login" disabled>الدخول بجوجل</button>
-    </div>
-    <p class="status" id="status-in" aria-live="polite"></p>
-  </form>
-
-  <form id="form-up" class="hidden" novalidate>
-    <div class="field" data-f="name">
-      <label for="up-name">اسمك</label>
-      <div class="box"><input id="up-name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك"></div>
-      <em class="err" data-for="name"></em>
-    </div>
-    <div class="field" data-f="email">
-      <label for="up-email">الإيميل</label>
-      <div class="box"><input id="up-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
-      <em class="err" data-for="email"></em>
-    </div>
-    <div class="field" data-f="pass">
-      <label for="up-pass">كلمة السر</label>
-      <div class="box"><input id="up-pass" name="pass" type="password" autocomplete="new-password" placeholder="8 حروف على الأقل"></div>
-      <em class="err" data-for="pass"></em>
-    </div>
-    <div class="row"><span>عندك حساب؟</span><a href="#" id="go-in">ادخل</a></div>
-    <button class="btn btn-primary" type="submit" disabled>اعمل الحساب</button>
-    <p class="status" id="status-up" aria-live="polite"></p>
-  </form>
-
-  <p class="foot">لو عندك طلب خدمة، مش محتاج حساب: <a href="index.html#/services">اطلبه من هنا</a></p>
+  <p class="foot">مش محتاج حساب عشان تطلب خدمة: <a href="index.html#/services">اطلبها من هنا</a></p>
 </main>
 
 <script>
 (function(){
   'use strict';
-  var AUTH_ENABLED = false; /* يتغيّر لـ true بعد ما خدمة الحسابات تتركّب */
-  var $ = function(s,r){ return (r||document).querySelector(s); };
-  var tabIn = $('#tab-in'), tabUp = $('#tab-up'), fIn = $('#form-in'), fUp = $('#form-up');
+  var API = 'https://thanaweya-bot.vercel.app';
+  var TOKEN_KEY = 'hzk_token';
+  var $ = function(s){ return document.querySelector(s); };
+  var elOut = $('#state-out'), elLoad = $('#state-loading'), elIn = $('#state-in'), elUnc = $('#state-unconfigured');
+  var status = $('#status'), warn = $('#warn'), statusIn = $('#status-in');
 
   function show(which){
-    var isIn = which === 'in';
-    tabIn.setAttribute('aria-selected', isIn ? 'true':'false');
-    tabUp.setAttribute('aria-selected', isIn ? 'false':'true');
-    fIn.classList.toggle('hidden', !isIn);
-    fUp.classList.toggle('hidden', isIn);
-    $('#auth-title').textContent = isIn ? 'تسجيل الدخول' : 'حساب جديد';
-    $('#auth-sub').textContent = isIn ? 'ادخل على حسابك، أو اعمل حساب جديد في نفس المكان.'
-                                     : 'اعمل حسابك في دقيقة، وكل طلباتك تبقى في مكان واحد.';
-    var first = (isIn ? fIn : fUp).querySelector('input');
-    if(first) first.focus({preventScroll:true});
+    [elOut, elLoad, elIn, elUnc].forEach(function(el){ el.classList.add('hidden'); });
+    which.classList.remove('hidden');
   }
-  tabIn.addEventListener('click', function(){ show('in'); });
-  tabUp.addEventListener('click', function(){ show('up'); });
-  $('#go-up').addEventListener('click', function(e){ e.preventDefault(); show('up'); });
-  $('#go-in').addEventListener('click', function(e){ e.preventDefault(); show('in'); });
+  function token(){ try { return localStorage.getItem(TOKEN_KEY) || ''; } catch(e){ return ''; } }
+  function setToken(t){ try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch(e){} }
 
-  function setErr(form, field, msg){
-    var wrap = form.querySelector('[data-f="'+field+'"]');
-    var em = form.querySelector('.err[data-for="'+field+'"]');
-    if(wrap) wrap.classList.toggle('bad', !!msg);
-    if(em) em.textContent = msg || '';
-    return !msg;
+  function paintUser(u){
+    var name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'حساب تليجرام';
+    $('#u-name').textContent = name;
+    $('#u-handle').textContent = u.username ? '@' + u.username : ('id: ' + (u.id || ''));
+    var pic = $('#u-pic'), ph = $('#u-pic-ph');
+    if(u.photo_url){
+      pic.src = u.photo_url; pic.hidden = false; ph.classList.add('hidden');
+      pic.onerror = function(){ pic.hidden = true; ph.classList.remove('hidden'); ph.textContent = (name[0]||'ح'); };
+    } else {
+      pic.hidden = true; ph.classList.remove('hidden'); ph.textContent = (name[0]||'ح');
+    }
   }
-  function val(form, name){ return (form.querySelector('[name="'+name+'"]').value||'').trim(); }
-  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
-  fIn.addEventListener('submit', function(e){
-    e.preventDefault();
-    var ok = true;
-    if(!validEmail(val(fIn,'email'))){ setErr(fIn,'email','اكتب إيميل صحيح.'); ok=false; } else setErr(fIn,'email','');
-    if(val(fIn,'pass').length < 8){ setErr(fIn,'pass','كلمة السر 8 حروف على الأقل.'); ok=false; } else setErr(fIn,'pass','');
-    var st = $('#status-in');
-    if(!ok){ st.className='status bad'; st.textContent='راجع الحقول اللي فوق.'; return; }
-    if(!AUTH_ENABLED){ st.className='status'; st.textContent='الدخول مش متاح لسه — الحسابات هتفتح قريب.'; return; }
+  function signedIn(u){ paintUser(u || {}); show(elIn); $('#title').textContent = 'أهلاً ' + ((u && u.first_name) || '') ; $('#sub').textContent = 'انت داخل على حسابك.'; }
+  function signedOut(){ setToken(''); show(elOut); $('#title').textContent = 'تسجيل الدخول'; $('#sub').textContent = 'ادخل بحساب تليجرام، وكل حاجة تبقى باسمك.'; }
+
+  /* ---- Telegram widget ---- */
+  window.onTelegramAuth = function(user){
+    show(elLoad);
+    fetch(API + '/api/auth/telegram', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(user || {})
+    }).then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+      .then(function(res){
+        if(res.s === 200 && res.j && res.j.ok && res.j.token){
+          setToken(res.j.token);
+          signedIn(res.j.user || user);
+          return;
+        }
+        var msg = (res.j && res.j.error) || 'unknown';
+        show(elOut);
+        status.className = 'status bad';
+        status.textContent = msg === 'stale_login' ? 'الطلب قديم، جرّب تاني.'
+                            : msg === 'bad_signature' ? 'تليجرام رفض التحقق. جرّب تاني.'
+                            : 'الدخول مش مكتمل دلوقتي (' + msg + ').';
+      })
+      .catch(function(){
+        show(elOut);
+        status.className = 'status bad';
+        status.textContent = 'مش عارفين نوصل للسيرفر دلوقتي. جرّب تاني بعد شوية.';
+      });
+  };
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://telegram.org/js/telegram-widget.js?22';
+  s.setAttribute('data-telegram-login', 'Abdalpw0w_bot');
+  s.setAttribute('data-size', 'large');
+  s.setAttribute('data-radius', '12');
+  s.setAttribute('data-userpic', 'true');
+  s.setAttribute('data-request-access', 'write');
+  s.setAttribute('data-onauth', 'onTelegramAuth(user)');
+  $('#tg-slot').appendChild(s);
+
+  /* widget never rendered (domain not set for the bot) */
+  setTimeout(function(){
+    if(elOut.classList.contains('hidden')) return;
+    if($('#tg-slot').querySelector('iframe')) return;
+    show(elUnc);
+  }, 7000);
+
+  /* ---- restore an existing session with the Bearer token ---- */
+  (function restore(){
+    var t = token();
+    if(!t){ signedOut(); return; }
+    show(elLoad);
+    fetch(API + '/api/auth/me', { headers: { 'Authorization': 'Bearer ' + t } })
+      .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+      .then(function(res){
+        if(res.s === 200 && res.j && res.j.ok && res.j.user){ signedIn(res.j.user); }
+        else { signedOut(); }
+      })
+      .catch(function(){ signedOut(); });
+  })();
+
+  $('#logout').addEventListener('click', function(){
+    var t = token();
+    statusIn.textContent = '';
+    fetch(API + '/api/auth/logout', { method: 'POST', headers: t ? { 'Authorization': 'Bearer ' + t } : {} })
+      .catch(function(){})
+      .then(function(){ signedOut(); });
   });
-
-  fUp.addEventListener('submit', function(e){
-    e.preventDefault();
-    var ok = true;
-    if(val(fUp,'name').length < 2){ setErr(fUp,'name','اكتب اسمك.'); ok=false; } else setErr(fUp,'name','');
-    if(!validEmail(val(fUp,'email'))){ setErr(fUp,'email','اكتب إيميل صحيح.'); ok=false; } else setErr(fUp,'email','');
-    if(val(fUp,'pass').length < 8){ setErr(fUp,'pass','كلمة السر 8 حروف على الأقل.'); ok=false; } else setErr(fUp,'pass','');
-    var st = $('#status-up');
-    if(!ok){ st.className='status bad'; st.textContent='راجع الحقول اللي فوق.'; return; }
-    if(!AUTH_ENABLED){ st.className='status'; st.textContent='إنشاء الحسابات مش متاح لسه — هيفتح قريب.'; return; }
-  });
-
-  ['input','change'].forEach(function(ev){
-    document.addEventListener(ev, function(e){
-      var t = e.target;
-      if(!t || !t.name) return;
-      var f = t.closest('form'); if(!f) return;
-      setErr(f, t.name, '');
-    });
-  });
-
-  /* أزرار الدخول الاجتماعي: بتفهم الحالة بصراحة بدل ما توعد بحاجة مش موجودة */
-  function pending(btn, label){
-    btn.addEventListener('click', function(){
-      var st = $('#status-in');
-      st.className='status';
-      st.textContent = label + ' هيتفعّل مع خدمة الحسابات — مش متاح دلوقتي.';
-    });
-  }
-  pending($('#tg-login'), 'الدخول بتليجرام');
-  pending($('#gg-login'), 'الدخول بجوجل');
 })();
 </script>
 </body>
