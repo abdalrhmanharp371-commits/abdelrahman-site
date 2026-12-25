@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>كورة موبايل</title>
+  <style>
+    /* إعادة ضبط أساسية ومنع التحديد والتمرير على الموبايل */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d2b18;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      touch-action: none;
+      position: fixed;
+      inset: 0;
+    }
+
+    /* حاوية اللعبة التي تملأ الشاشة طولياً */
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at center, #1b5e30 0%, #0d2b18 100%);
+    }
+
+    /* شريط النتيجة والوقت العلوي */
+    #hud {
+      position: absolute;
+      top: max(8px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(8, 22, 14, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      backdrop-filter: blur(6px);
+      direction: ltr;
+    }
+
+    .team-score {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 58px;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid #fff;
+    }
+
+    .dot.player { background: #1e88e5; }
+    .dot.ai { background: #e53935; }
+
+    #timer {
+      min-width: 54px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-variant-numeric: tabular-nums;
+      color: #ffe082;
+    }
+
+    /* كانفاس الملعب */
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* شريط التحكم باللمس أسفل الشاشة */
+    #controls {
+      position: absolute;
+      inset: auto 0 max(16px, env(safe-area-inset-bottom)) 0;
+      height: 150px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 12;
+      direction: ltr;
+    }
+
+    /* عصا التحكم الافتراضية على اليسار */
+    #joystickZone {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.25);
+      pointer-events: auto;
+      touch-action: none;
+    }
+
+    #joystickKnob {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      left: 50%;
+      top: 50%;
+      margin-left: -27px;
+      margin-top: -27px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8dc 70%, #90a4ae);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      transition: transform 0.05s linear;
+    }
+
+    /* أزرار التمرير والتسديد على اليمين */
+    #actionButtons {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: auto;
+      direction: rtl;
+    }
+
+    .action-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      touch-action: none;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.08s ease;
+    }
+
+    .action-btn:active,
+    .action-btn.pressed {
+      transform: scale(0.91);
+      filter: brightness(1.18);
+    }
+
+    #passBtn {
+      background: radial-gradient(circle at 30% 30%, #42a5f5, #1565c0);
+      margin-bottom: 10px;
+    }
+
+    #shootBtn {
+      width: 78px;
+      height: 78px;
+      background: radial-gradient(circle at 30% 30%, #ff7043, #c62828);
+      font-size: 16px;
+    }
+
+    /* لافتة الهدف المؤقتة */
+    #goalBanner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      z-index: 15;
+      padding: 12px 30px;
+      border-radius: 18px;
+      background: rgba(10, 28, 16, 0.88);
+      border: 2px solid #ffd54f;
+      color: #ffd54f;
+      font-size: 32px;
+      font-weight: 900;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 1.3, 0.4, 1);
+      white-space: nowrap;
+    }
+
+    #goalBanner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* شاشات البداية والنهاية */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 20, 12, 0.78);
+      backdrop-filter: blur(7px);
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(180deg, #163d24 0%, #0d2616 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .card h1 {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffe082;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #c8e6c9;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .stats-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #a5d6a7;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .final-score {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 10px 0 6px;
+      direction: ltr;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .result-badge.win { background: rgba(76, 175, 80, 0.25); color: #a5d6a7; border: 1px solid #66bb6a; }
+    .result-badge.lose { background: rgba(229, 57, 53, 0.25); color: #ef9a9a; border: 1px solid #ef5350; }
+    .result-badge.draw { background: rgba(255, 213, 79, 0.22); color: #ffe082; border: 1px solid #ffd54f; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffca28 0%, #f59e0b 100%);
+      color: #162312;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+      touch-action: manipulation;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #9ec5a8;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- شريط النتيجة والوقت -->
+    <div id="hud">
+      <div class="team-score"><span class="dot player"></span><span id="playerScoreEl">0</span></div>
+      <div id="timer">02:00</div>
+      <div class="team-score"><span id="aiScoreEl">0</span><span class="dot ai"></span></div>
+    </div>
+
+    <!-- ساحة الرسم بالكانفاس -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- لافتة الهدف -->
+    <div id="goalBanner">هدف!</div>
+
+    <!-- عناصر التحكم باللمس -->
+    <div id="controls">
+      <div id="joystickZone" aria-label="عصا التحكم">
+        <div id="joystickKnob"></div>
+      </div>
+      <div id="actionButtons">
+        <button id="passBtn" class="action-btn" type="button">تمرير</button>
+        <button id="shootBtn" class="action-btn" type="button">تسديد</button>
+      </div>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div id="startScreen" class="overlay">
+      <div class="card">
+        <h1>⚽ كورة موبايل</h1>
+        <p class="subtitle">مباراة سريعة 5 ضد 5<br>أنت الفريق الأزرق والخصم بالأحمر</p>
+        <div class="stats-box">
+          <div class="stat-item">
+            <div class="stat-label">أفضل أهداف في مباراة</div>
+            <div class="stat-value" id="startBestGoals">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">أطول سلسلة انتصارات</div>
+            <div class="stat-value" id="startBestStreak">0</div>
+          </div>
+        </div>
+        <button id="startBtn" class="primary-btn" type="button">ابدأ</button>
+        <div class="hint">تحكم بعصا اليسار + زري تمرير وتسديد</div>
+      </div>
+    </div>
+
+    <!-- شاشة النهاية -->
+    <div id="endScreen" class="overlay hidden">
+      <div class="card">
+        <h1>انتهت المباراة</h1>
+        <div class="final-score" id="finalScoreText">0 - 0</div>
+        <div id="resultBadge" class="result-badge draw">تعادل</div>
+        <div class="stats-box">
+          <div class="stat-item">
+            <div class="stat-label">السلسلة الحالية</div>
+            <div class="stat-value" id="endCurrentStreak">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">أطول سلسلة</div>
+            <div class="stat-value" id="endBestStreak">0</div>
+          </div>
+        </div>
+        <button id="restartBtn" class="primary-btn" type="button">تاني</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================
+         1. الثوابت وإعدادات الملعب والمباراة
+      ========================================= */
+      const PITCH_W = 420;
+      const PITCH_H = 660;
+      const GOAL_W = 126;
+      const GOAL_DEPTH = 26;
+      const GOAL_LEFT = (PITCH_W - GOAL_W) / 2;
+      const GOAL_RIGHT = GOAL_LEFT + GOAL_W;
+      const MATCH_DURATION = 120; // دقيقتان
+      const PLAYER_RADIUS = 15;
+      const BALL_RADIUS = 9.5;
+      const STORAGE_KEY = "koora_mobile_stats_v1";
+
+      const COLORS = {
+        player: "#1e88e5",
+        playerDark: "#0d47a1",
+        ai: "#e53935",
+        aiDark: "#b71c1c",
+        activeRing: "#ffea00"
+      };
+
+      /* =========================================
+         2. عناصر الواجهة ومتغيرات الحالة
+      ========================================= */
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const playerScoreEl = document.getElementById("playerScoreEl");
+      const aiScoreEl = document.getElementById("aiScoreEl");
+      const timerEl = document.getElementById("timer");
+      const goalBanner = document.getElementById("goalBanner");
+
+      const startScreen = document.getElementById("startScreen");
+      const endScreen = document.getElementById("endScreen");
+      const startBtn = document.getElementById("startBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      const startBestGoals = document.getElementById("startBestGoals");
+      const startBestStreak = document.getElementById("startBestStreak");
+      const finalScoreText = document.getElementById("finalScoreText");
+      const resultBadge = document.getElementById("resultBadge");
+      const endCurrentStreak = document.getElementById("endCurrentStreak");
+      const endBestStreak = document.getElementById("endBestStreak");
+
+      const joystickZone = document.getElementById("joystickZone");
+      const joystickKnob = document.getElementById("joystickKnob");
+      const passBtn = document.getElementById("passBtn");
+      const shootBtn = document.getElementById("shootBtn");
+
+      // تحويل إحداثيات الملعب إلى حجم الشاشة
+      let view = { scale: 1, offsetX: 0, offsetY: 0, width: 360, height: 640 };
+
+      // حالة المباراة
+      let gameState = "start"; // start | playing | goal | ended
+      let playerScore = 0;
+      let aiScore = 0;
+      let timeLeft = MATCH_DURATION;
+      let goalPauseTimer = 0;
+      let shakeTime = 0;
+      let shakePower = 0;
+      let lastKickoffTeam = "ai";
+      let activePlayerIndex = 4; // اللاعب الذي يتحكم فيه المستخدم
+      let lastTimestamp = 0;
+
+      // حالة عصا التحكم باللمس
+      const joystick = { active: false, pointerId: null, x: 0, y: 0, maxDist: 38 };
+
+      // الكيانات الرئيسية
+      const ball = {
+        x: PITCH_W / 2,
+        y: PITCH_H / 2,
+        vx: 0,
+        vy: 0,
+        z: 0,      // ارتفاع افتراضي لإحساس التسديد
+        vz: 0,
+        lastTeam: null
+      };
+
+      let players = [];
+      let particles = [];
+
+      // إحصائيات مخزنة في localStorage
+      let stats = loadStats();
+
+      /* =========================================
+         3. التخزين المحلي (localStorage)
+      ========================================= */
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { bestGoals: 0, currentStreak: 0, bestStreak: 0 };
+          const parsed = JSON.parse(raw);
+          return {
+            bestGoals: Number(parsed.bestGoals) || 0,
+            currentStreak: Number(parsed.currentStreak) || 0,
+            bestStreak: Number(parsed.bestStreak) || 0
+          };
+        } catch {
+          return { bestGoals: 0, currentStreak: 0, bestStreak: 0 };
+        }
+      }
+
+      function saveStats() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch {
+          // تجاهل في حال كان التخزين معطلاً
+        }
+      }
+
+      function refreshStatsUI() {
+        startBestGoals.textContent = String(stats.bestGoals);
+        startBestStreak.textContent = String(stats.bestStreak);
+        endCurrentStreak.textContent = String(stats.currentStreak);
+        endBestStreak.textContent = String(stats.bestStreak);
+      }
+
+      /* =========================================
+         4. نظام الأصوات عبر Web Audio API
+      ========================================= */
+      let audioCtx = null;
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      // صوت ركل الكرة
+      function playKickSound(power = 1) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(160 + power * 45, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+        gain.gain.setValueAtTime(Math.min(0.32, 0.14 + power * 0.1), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      // صوت صافرة الحكم
+      function playWhistle(duration = 0.32, doubleBlast = false) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const blast = (startOffset, len) => {
+          const now = ac.currentTime + startOffset;
+          const osc = ac.createOscillator();
+          const lfo = ac.createOscillator();
+          const lfoGain = ac.createGain();
+          const gain = ac.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(2650, now);
+          lfo.frequency.setValueAtTime(34, now);
+          lfoGain.gain.setValueAtTime(120, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.03);
+          gain.gain.setValueAtTime(0.16, now + len - 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + len);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          lfo.start(now);
+          osc.stop(now + len + 0.02);
+          lfo.stop(now + len + 0.02);
+        };
+        blast(0, duration);
+        if (doubleBlast) blast(duration + 0.12, duration * 1.45);
+      }
+
+      // صوت الجمهور وهتاف الهدف
+      function playCrowdCheer(duration = 1.25, volume = 0.22) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const bufferSize = Math.floor(ac.sampleRate * duration);
+        const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1);
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(850, ac.currentTime);
+        filter.Q.setValueAtTime(0.75, ac.currentTime);
+
+        const gain = ac.createGain();
+        const now = ac.currentTime;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.12);
+        gain.gain.setValueAtTime(volume * 0.85, now + duration * 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+        noise.start(now);
+        noise.stop(now + duration + 0.02);
+      }
+
+      function playGoalSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        playCrowdCheer(1.4, 0.26);
+        // نغمة احتفالية قصيرة
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const now = ac.currentTime + idx * 0.08;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        });
+      }
+
+      /* =========================================
+         5. ضبط مقاس الشاشة والكانفاس
+      ========================================= */
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const padTop = 58;    // مساحة لشريط النتيجة
+        const padBottom = 18; // أزرار اللمس شفافة وتغطي الحواف فقط
+        const padSide = 14;
+        const totalPitchH = PITCH_H + GOAL_DEPTH * 2;
+        const totalPitchW = PITCH_W + 16;
+
+        const scaleX = (w - padSide * 2) / totalPitchW;
+        const scaleY = (h - padTop - padBottom) / totalPitchH;
+        const scale = Math.min(scaleX, scaleY);
+
+        view = {
+          width: w,
+          height: h,
+          scale,
+          offsetX: (w - PITCH_W * scale) / 2,
+          offsetY: padTop + (h - padTop - padBottom - PITCH_H * scale) / 2
+        };
+      }
+
+      /* =========================================
+         6. تهيئة اللاعبين وإعادة ضبط ركلة البداية
+      ========================================= */
+      function createTeams() {
+        // الفريق الأزرق (اللاعب - في الأسفل يهاجم للأعلى)
+        const playerFormation = [
+          { num: 1, role: "gk",  hx: PITCH_W * 0.50, hy: PITCH_H - 26 },
+          { num: 2, role: "def", hx: PITCH_W * 0.27, hy: PITCH_H - 150 },
+          { num: 3, role: "def", hx: PITCH_W * 0.73, hy: PITCH_H - 150 },
+          { num: 4, role: "att", hx: PITCH_W * 0.30, hy: PITCH_H * 0.58 },
+          { num: 5, role: "att", hx: PITCH_W * 0.70, hy: PITCH_H * 0.58 }
+        ];
+
+        // الفريق الأحمر (الذكاء الاصطناعي - في الأعلى يهاجم للأسفل)
+        const aiFormation = [
+          { num: 1, role: "gk",  hx: PITCH_W * 0.50, hy: 26 },
+          { num: 2, role: "def", hx: PITCH_W * 0.27, hy: 150 },
+          { num: 3, role: "def", hx: PITCH_W * 0.73, hy: 150 },
+          { num: 4, role: "att", hx: PITCH_W * 0.30, hy: PITCH_H * 0.42 },
+          { num: 5, role: "att", hx: PITCH_W * 0.70, hy: PITCH_H * 0.42 }
+        ];
+
+        players = [];
+        playerFormation.forEach(p => {
+          players.push({
+            team: "player",
+            num: p.num,
+            role: p.role,
+            hx: p.hx,
+            hy: p.hy,
+            x: p.hx,
+            y: p.hy,
+            vx: 0,
+            vy: 0,
+            kickCooldown: 0,
+            aiDecisionCooldown: 0,
+            faceX: 0,
+            faceY: -1
+          });
+        });
+
+        aiFormation.forEach(p => {
+          players.push({
+            team: "ai",
+            num: p.num,
+            role: p.role,
+            hx: p.hx,
+            hy: p.hy,
+            x: p.hx,
+            y: p.hy,
+            vx: 0,
+            vy: 0,
+            kickCooldown: 0,
+            aiDecisionCooldown: 0,
+            faceX: 0,
+            faceY: 1
+          });
+        });
+      }
+
+      function resetKickoff(kickoffTeam) {
+        ball.x = PITCH_W / 2;
+        ball.y = PITCH_H / 2;
+        ball.vx = 0;
+        ball.vy = 0;
+        ball.z = 0;
+        ball.vz = 0;
+        ball.lastTeam = null;
+
+        players.forEach(p => {
+          p.x = p.hx;
+          p.y = p.hy;
+          p.vx = 0;
+          p.vy = 0;
+          p.kickCooldown = 0;
+          p.aiDecisionCooldown = 0.2;
+          p.faceX = 0;
+          p.faceY = p.team === "player" ? -1 : 1;
+        });
+
+        // وضع المهاجم رقم 5 قريباً من المنتصف عند ركلة البداية
+        if (kickoffTeam === "player") {
+          players[4].x = PITCH_W / 2;
+          players[4].y = PITCH_H / 2 + 28;
+          activePlayerIndex = 4;
+        } else {
+          players[9].x = PITCH_W / 2;
+          players[9].y = PITCH_H / 2 - 28;
+          activePlayerIndex = 4;
+        }
+        lastKickoffTeam = kickoffTeam;
+      }
+
+      /* =========================================
+         7. دوال مساعدة للحساب والفيزياء
+      ========================================= */
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function dist(x1, y1, x2, y2) {
+        return Math.hypot(x2 - x1, y2 - y1);
+      }
+
+      function normalize(x, y) {
+        const d = Math.hypot(x, y);
+        if (d < 0.0001) return { x: 0, y: 0 };
+        return { x: x / d, y: y / d };
+      }
+
+      function formatTime(seconds) {
+        const s = Math.max(0, Math.ceil(seconds));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function findClosestPlayer(team, excludeGK = true) {
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        players.forEach((p, idx) => {
+          if (p.team !== team) return;
+          if (excludeGK && p.role === "gk") return;
+          const d = dist(p.x, p.y, ball.x, ball.y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = idx;
+          }
+        });
+        return bestIdx;
+      }
+
+      /* =========================================
+         8. التمرير والتسديد
+      ========================================= */
+      function kickBall(player, dirX, dirY, speed, lift = 0) {
+        const n = normalize(dirX, dirY);
+        if (n.x === 0 && n.y === 0) return;
+        ball.vx = n.x * speed;
+        ball.vy = n.y * speed;
+        if (lift > 0) ball.vz = lift;
+        ball.lastTeam = player.team;
+        player.kickCooldown = 0.24;
+        player.faceX = n.x;
+        player.faceY = n.y;
+        playKickSound(speed / 500);
+      }
+
+      function canPlayerReachBall(player, extra = 16) {
+        return dist(player.x, player.y, ball.x, ball.y) <= PLAYER_RADIUS + BALL_RADIUS + extra;
+      }
+
+      // تنفيذ التمرير من المستخدم
+      function handlePassAction() {
+        if (gameState !== "playing") return;
+        const p = players[activePlayerIndex];
+        if (!p || !canPlayerReachBall(p, 20)) return;
+
+        const aimX = Math.hypot(joystick.x, joystick.y) > 0.2 ? joystick.x : p.faceX;
+        const aimY = Math.hypot(joystick.x, joystick.y) > 0.2 ? joystick.y : p.faceY;
+        const aim = normalize(aimX, aimY);
+
+        // اختيار أفضل زميل قريب في اتجاه التصويب
+        let bestMate = null;
+        let bestScore = -Infinity;
+        players.forEach((m, idx) => {
+          if (m.team !== "player" || idx === activePlayerIndex) return;
+          const dx = m.x - p.x;
+          const dy = m.y - p.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 25) return;
+          const align = (dx / d) * aim.x + (dy / d) * aim.y;
+          const score = align * 1.8 - d / 350;
+          if (score > bestScore) {
+            bestScore = score;
+            bestMate = m;
+          }
+        });
+
+        if (bestMate) {
+          const leadX = bestMate.x + bestMate.vx * 0.14;
+          const leadY = bestMate.y + bestMate.vy * 0.14;
+          kickBall(p, leadX - ball.x, leadY - ball.y, 330, 0);
+        } else {
+          kickBall(p, aim.x, aim.y, 310, 0);
+        }
+      }
+
+      // تنفيذ التسديد من المستخدم
+      function handleShootAction() {
+        if (gameState !== "playing") return;
+        const p = players[activePlayerIndex];
+        if (!p || !canPlayerReachBall(p, 20)) return;
+
+        // توجيه التسديدة نحو مرمى الخصم في الأعلى مع تأثير بسيط من عصا التحكم
+        const aiGk = players[5];
+        const openCornerX = aiGk.x > PITCH_W / 2 ? GOAL_LEFT + 22 : GOAL_RIGHT - 22;
+        let targetX = openCornerX;
+        if (Math.abs(joystick.x) > 0.25) {
+          targetX = clamp(PITCH_W / 2 + joystick.x * (GOAL_W * 0.45), GOAL_LEFT + 14, GOAL_RIGHT - 14);
+        }
+        const targetY = -10;
+        kickBall(p, targetX - ball.x, targetY - ball.y, 515, 165);
+        shakeTime = 0.08;
+        shakePower = 3;
+      }
+
+      /* =========================================
+         9. حركة اللاعبين والذكاء الاصطناعي
+      ========================================= */
+      function movePlayerToward(p, tx, ty, speed, dt) {
+        const dx = tx - p.x;
+        const dy = ty - p.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 4) {
+          const nx = dx / d;
+          const ny = dy / d;
+          const targetVx = nx * speed;
+          const targetVy = ny * speed;
+          p.vx += (targetVx - p.vx) * Math.min(1, dt * 11);
+          p.vy += (targetVy - p.vy) * Math.min(1, dt * 11);
+          p.faceX = nx;
+          p.faceY = ny;
+        } else {
+          p.vx *= Math.pow(0.8, dt * 60);
+          p.vy *= Math.pow(0.8, dt * 60);
+        }
+      }
+
+      function updatePlayers(dt) {
+        const closestPlayerIdx = findClosestPlayer("player", true);
+        const closestAIIdx = findClosestPlayer("ai", true);
+
+        // التبديل التلقائي للاعب الأقرب للكرة
+        if (closestPlayerIdx !== -1) {
+          const currDist = dist(players[activePlayerIndex].x, players[activePlayerIndex].y, ball.x, ball.y);
+          const bestDist = dist(players[closestPlayerIdx].x, players[closestPlayerIdx].y, ball.x, ball.y);
+          if (bestDist < currDist - 22 || players[activePlayerIndex].role === "gk") {
+            activePlayerIndex = closestPlayerIdx;
+          }
+        }
+
+        const ballInPlayerHalf = ball.y > PITCH_H * 0.5;
+        const playerHasControl = closestPlayerIdx !== -1 && dist(players[closestPlayerIdx].x, players[closestPlayerIdx].y, ball.x, ball.y) < 38;
+
+        players.forEach((p, idx) => {
+          if (p.kickCooldown > 0) p.kickCooldown -= dt;
+          if (p.aiDecisionCooldown > 0) p.aiDecisionCooldown -= dt;
+
+          // 1) اللاعب الذي يتحكم فيه المستخدم
+          if (p.team === "player" && idx === activePlayerIndex) {
+            const maxSpeed = 195;
+            const targetVx = joystick.x * maxSpeed;
+            const targetVy = joystick.y * maxSpeed;
+            p.vx += (targetVx - p.vx) * Math.min(1, dt * 14);
+            p.vy += (targetVy - p.vy) * Math.min(1, dt * 14);
+            if (Math.hypot(joystick.x, joystick.y) > 0.15) {
+              const n = normalize(joystick.x, joystick.y);
+              p.faceX = n.x;
+              p.faceY = n.y;
+            }
+          }
+          // 2) حارس المرمى لكل فريق
+          else if (p.role === "gk") {
+            const goalY = p.team === "player" ? PITCH_H - 22 : 22;
+            const targetX = clamp(ball.x, GOAL_LEFT + 16, GOAL_RIGHT - 16);
+            movePlayerToward(p, targetX, goalY, 165, dt);
+
+            // إبعاد الكرة إذا اقتربت من الحارس
+            if (p.kickCooldown <= 0 && canPlayerReachBall(p, 6)) {
+              const clearDirY = p.team === "player" ? -1 : 1;
+              const clearDirX = (p.x < PITCH_W / 2 ? -0.35 : 0.35) + (Math.random() - 0.5) * 0.4;
+              kickBall(p, clearDirX, clearDirY, 340, 80);
+            }
+          }
+          // 3) زملاء المستخدم (حركة ذكية لمساندة الهجوم أو العودة للدفاع)
+          else if (p.team === "player") {
+            let tx = p.hx + (ball.x - PITCH_W / 2) * 0.32;
+            let ty = p.hy;
+
+            if (p.role === "def") {
+              ty = ballInPlayerHalf ? Math.max(p.hy - 30, Math.min(PITCH_H - 78, ball.y + 42)) : p.hy - 60;
+            } else {
+              ty = playerHasControl ? Math.max(85, ball.y - 115) : clamp(ball.y - 25, 110, PITCH_H - 120);
+              // توسيع المساحة بعيداً عن اللاعب المتحكم
+              if (Math.abs(tx - players[activePlayerIndex].x) < 60) {
+                tx += tx < PITCH_W / 2 ? -55 : 55;
+              }
+            }
+            tx = clamp(tx, 30, PITCH_W - 30);
+            ty = clamp(ty, 40, PITCH_H - 55);
+            movePlayerToward(p, tx, ty, 138, dt);
+          }
+          // 4) الفريق المنافس (الذكاء الاصطناعي)
+          else {
+            const isChaser = idx === closestAIIdx;
+            if (isChaser) {
+              const dBall = dist(p.x, p.y, ball.x, ball.y);
+              if (dBall < 30 && p.kickCooldown <= 0 && p.aiDecisionCooldown <= 0) {
+                // إذا كان قريباً من مرمى اللاعب -> يسدد
+                if (ball.y > PITCH_H * 0.62) {
+                  const playerGk = players[0];
+                  const cornerX = playerGk.x > PITCH_W / 2 ? GOAL_LEFT + 22 : GOAL_RIGHT - 22;
+                  kickBall(p, cornerX - ball.x, PITCH_H + 10 - ball.y, 440, 110);
+                  p.aiDecisionCooldown = 0.65;
+                } else {
+                  // فحص وجود ضغط من لاعب قريب للتمرير
+                  const userNear = dist(p.x, p.y, players[activePlayerIndex].x, players[activePlayerIndex].y) < 52;
+                  let forwardMate = null;
+                  if (userNear) {
+                    players.forEach((m, mi) => {
+                      if (m.team === "ai" && mi !== idx && m.role !== "gk" && m.y > p.y - 20) {
+                        if (!forwardMate || m.y > forwardMate.y) forwardMate = m;
+                      }
+                    });
+                  }
+                  if (forwardMate && Math.random() < 0.7) {
+                    kickBall(p, forwardMate.x - ball.x, forwardMate.y + 30 - ball.y, 305, 0);
+                    p.aiDecisionCooldown = 0.55;
+                  } else {
+                    // المراوغة نحو مرمى اللاعب
+                    kickBall(p, PITCH_W / 2 - ball.x, PITCH_H - ball.y, 200, 0);
+                    p.aiDecisionCooldown = 0.25;
+                  }
+                }
+              } else {
+                // ملاحقة الكرة بزاوية ذكية خلفها
+                const chaseX = ball.x + clamp((ball.x - PITCH_W / 2) * 0.05, -14, 14);
+                const chaseY = ball.y - 8;
+                movePlayerToward(p, chaseX, chaseY, 152, dt);
+              }
+            } else {
+              // تمركز تكتيكي لبقية لاعبي الخصم
+              let tx = p.hx + (ball.x - PITCH_W / 2) * 0.34;
+              let ty = p.hy;
+              if (p.role === "def") {
+                ty = ballInPlayerHalf ? p.hy + 65 : clamp(ball.y - 48, 70, PITCH_H * 0.5);
+              } else {
+                ty = clamp(ball.y + 55, 115, PITCH_H - 110);
+              }
+              tx = clamp(tx, 30, PITCH_W - 30);
+              ty = clamp(ty, 45, PITCH_H - 55);
+              movePlayerToward(p, tx, ty, 132, dt);
+            }
+          }
+
+          // تحديث الموقع وحصره داخل الملعب
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.x = clamp(p.x, PLAYER_RADIUS, PITCH_W - PLAYER_RADIUS);
+          p.y = clamp(p.y, PLAYER_RADIUS, PITCH_H - PLAYER_RADIUS);
+        });
+
+        // فصل اللاعبين لمنع التداخل فوق بعضهم
+        for (let i = 0; i < players.length; i++) {
+          for (let j = i + 1; j < players.length; j++) {
+            const a = players[i];
+            const b = players[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const d = Math.hypot(dx, dy);
+            const minDist = PLAYER_RADIUS * 2.02;
+            if (d > 0.01 && d < minDist) {
+              const push = (minDist - d) / 2;
+              const nx = dx / d;
+              const ny = dy / d;
+              a.x -= nx * push;
+              a.y -= ny * push;
+              b.x += nx * push;
+              b.y += ny * push;
+            }
+          }
+        }
+      }
+
+      /* =========================================
+         10. فيزياء الكرة والاصطدام وتسجيل الأهداف
+      ========================================= */
+      function updateBall(dt) {
+        // الحركة والاحتكاك
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+
+        const friction = ball.z > 2 ? 0.992 : 0.976;
+        const factor = Math.pow(friction, dt * 60);
+        ball.vx *= factor;
+        ball.vy *= factor;
+
+        if (Math.hypot(ball.vx, ball.vy) < 5) {
+          ball.vx = 0;
+          ball.vy = 0;
+        }
+
+        // ارتفاع بسيط للكرة عند التسديد القوي
+        if (ball.z > 0 || ball.vz > 0) {
+          ball.z += ball.vz * dt;
+          ball.vz -= 680 * dt;
+          if (ball.z <= 0) {
+            ball.z = 0;
+            ball.vz = Math.abs(ball.vz) > 45 ? -ball.vz * 0.42 : 0;
+          }
+        }
+
+        // تصادم اللاعبين مع الكرة (مراوغة / لمس)
+        if (gameState === "playing") {
+          players.forEach(p => {
+            const dx = ball.x - p.x;
+            const dy = ball.y - p.y;
+            const d = Math.hypot(dx, dy);
+            const minDist = PLAYER_RADIUS + BALL_RADIUS;
+            if (d > 0.01 && d < minDist) {
+              const nx = dx / d;
+              const ny = dy / d;
+              // إبعاد الكرة قليلاً خارج جسم اللاعب
+              ball.x = p.x + nx * minDist;
+              ball.y = p.y + ny * minDist;
+
+              if (p.kickCooldown <= 0) {
+                const pSpeed = Math.hypot(p.vx, p.vy);
+                const pushSpeed = Math.max(95, pSpeed * 1.18);
+                ball.vx = ball.vx * 0.28 + nx * pushSpeed;
+                ball.vy = ball.vy * 0.28 + ny * pushSpeed;
+                ball.lastTeam = p.team;
+                if (pSpeed > 55) playKickSound(0.25);
+              }
+            }
+          });
+        }
+
+        // الارتداد من الخطوط الجانبية
+        if (ball.x < BALL_RADIUS) {
+          ball.x = BALL_RADIUS;
+          ball.vx = Math.abs(ball.vx) * 0.72;
+        } else if (ball.x > PITCH_W - BALL_RADIUS) {
+          ball.x = PITCH_W - BALL_RADIUS;
+          ball.vx = -Math.abs(ball.vx) * 0.72;
+        }
+
+        // فحص المرميين وخطوط النهاية
+        const inGoalMouth = ball.x > GOAL_LEFT + BALL_RADIUS * 0.4 && ball.x < GOAL_RIGHT - BALL_RADIUS * 0.4;
+
+        // الحد العلوي (مرمى الخصم)
+        if (ball.y < BALL_RADIUS) {
+          if (inGoalMouth) {
+            if (gameState === "playing" && ball.y < -BALL_RADIUS * 0.4) {
+              onGoalScored("player");
+            }
+            if (ball.y < -GOAL_DEPTH + BALL_RADIUS) {
+              ball.y = -GOAL_DEPTH + BALL_RADIUS;
+              ball.vy = -ball.vy * 0.25;
+              ball.vx *= 0.6;
+            }
+            if (ball.x < GOAL_LEFT + BALL_RADIUS) {
+              ball.x = GOAL_LEFT + BALL_RADIUS;
+              ball.vx = Math.abs(ball.vx) * 0.5;
+            } else if (ball.x > GOAL_RIGHT - BALL_RADIUS) {
+              ball.x = GOAL_RIGHT - BALL_RADIUS;
+              ball.vx = -Math.abs(ball.vx) * 0.5;
+            }
+          } else {
+            ball.y = BALL_RADIUS;
+            ball.vy = Math.abs(ball.vy) * 0.72;
+          }
+        }
+
+        // الحد السفلي (مرمى اللاعب)
+        if (ball.y > PITCH_H - BALL_RADIUS) {
+          if (inGoalMouth) {
+            if (gameState === "playing" && ball.y > PITCH_H + BALL_RADIUS * 0.4) {
+              onGoalScored("ai");
+            }
+            if (ball.y > PITCH_H + GOAL_DEPTH - BALL_RADIUS) {
+              ball.y = PITCH_H + GOAL_DEPTH - BALL_RADIUS;
+              ball.vy = -ball.vy * 0.25;
+              ball.vx *= 0.6;
+            }
+            if (ball.x < GOAL_LEFT + BALL_RADIUS) {
+              ball.x = GOAL_LEFT + BALL_RADIUS;
+              ball.vx = Math.abs(ball.vx) * 0.5;
+            } else if (ball.x > GOAL_RIGHT - BALL_RADIUS) {
+              ball.x = GOAL_RIGHT - BALL_RADIUS;
+              ball.vx = -Math.abs(ball.vx) * 0.5;
+            }
+          } else {
+            ball.y = PITCH_H - BALL_RADIUS;
+            ball.vy = -Math.abs(ball.vy) * 0.72;
+          }
+        }
+      }
+
+      /* =========================================
+         11. تسجيل الأهداف والمؤثرات ونهاية المباراة
+      ========================================= */
+      function spawnGoalParticles(isPlayerGoal) {
+        const colors = isPlayerGoal
+          ? ["#ffea00", "#42a5f5", "#ffffff", "#66bb6a"]
+          : ["#ef5350", "#ffca28", "#ffffff", "#ff8a65"];
+        const originY = isPlayerGoal ? 10 : PITCH_H - 10;
+        for (let i = 0; i < 42; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 70 + Math.random() * 210;
+          particles.push({
+            x: ball.x,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 3 + Math.random() * 4.5,
+            life: 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function updateParticles(dt) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vx *= Math.pow(0.95, dt * 60);
+          pt.vy *= Math.pow(0.95, dt * 60);
+          pt.life -= dt * 0.9;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function onGoalScored(scoringTeam) {
+        gameState = "goal";
+        goalPauseTimer = 1.65;
+        shakeTime = 0.25;
+        shakePower = 6;
+
+        if (scoringTeam === "player") {
+          playerScore++;
+          playerScoreEl.textContent = String(playerScore);
+          goalBanner.textContent = "⚽ هدف لك!";
+          lastKickoffTeam = "ai";
+        } else {
+          aiScore++;
+          aiScoreEl.textContent = String(aiScore);
+          goalBanner.textContent = "هدف للخصم!";
+          lastKickoffTeam = "player";
+        }
+
+        goalBanner.classList.add("show");
+        spawnGoalParticles(scoringTeam === "player");
+        playGoalSound();
+      }
+
+      function finishMatch() {
+        gameState = "ended";
+        playWhistle(0.24, true);
+        playCrowdCheer(1.6, 0.2);
+
+        if (playerScore > stats.bestGoals) {
+          stats.bestGoals = playerScore;
+        }
+
+        finalScoreText.textContent = `${playerScore} - ${aiScore}`;
+        resultBadge.className = "result-badge";
+
+        if (playerScore > aiScore) {
+          resultBadge.textContent = "فوز رائع! 🏆";
+          resultBadge.classList.add("win");
+          stats.currentStreak += 1;
+          if (stats.currentStreak > stats.bestStreak) {
+            stats.bestStreak = stats.currentStreak;
+          }
+        } else if (playerScore < aiScore) {
+          resultBadge.textContent = "هزيمة — جرب تاني";
+          resultBadge.classList.add("lose");
+          stats.currentStreak = 0;
+        } else {
+          resultBadge.textContent = "تعادل مثير";
+          resultBadge.classList.add("draw");
+          stats.currentStreak = 0;
+        }
+
+        saveStats();
+        refreshStatsUI();
+        endScreen.classList.remove("hidden");
+      }
+
+      function startMatch() {
+        ensureAudio();
+        playerScore = 0;
+        aiScore = 0;
+        timeLeft = MATCH_DURATION;
+        particles = [];
+        playerScoreEl.textContent = "0";
+        aiScoreEl.textContent = "0";
+        timerEl.textContent = formatTime(timeLeft);
+        goalBanner.classList.remove("show");
+
+        createTeams();
+        resetKickoff("player");
+
+        startScreen.classList.add("hidden");
+        endScreen.classList.add("hidden");
+        gameState = "playing";
+        playWhistle(0.32, false);
+        playCrowdCheer(0.9, 0.14);
+      }
+
+      /* =========================================
+         12. الرسم على الكانفاس (الملعب، اللاعبون، الكرة)
+      ========================================= */
+      function drawPitch() {
+        // عشب بخطوط خضراء متدرجة
+        const stripes = 12;
+        const stripeH = PITCH_H / stripes;
+        for (let i = 0; i < stripes; i++) {
+          ctx.fillStyle = i % 2 === 0 ? "#2e7d32" : "#28722c";
+          ctx.fillRect(0, i * stripeH, PITCH_W, stripeH + 1);
+        }
+
+        // تدرج ضوئي خفيف يبرز منتصف الملعب
+        const grassGlow = ctx.createRadialGradient(
+          PITCH_W / 2, PITCH_H / 2, 40,
+          PITCH_W / 2, PITCH_H / 2, PITCH_H * 0.65
+        );
+        grassGlow.addColorStop(0, "rgba(129, 199, 132, 0.18)");
+        grassGlow.addColorStop(1, "rgba(10, 35, 16, 0.25)");
+        ctx.fillStyle = grassGlow;
+        ctx.fillRect(0, 0, PITCH_W, PITCH_H);
+
+        // رسم المرميين والشباك
+        const drawGoal = (yTop, isTop) => {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.fillRect(GOAL_LEFT, yTop, GOAL_W, GOAL_DEPTH);
+
+          // خطوط الشباك
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+          ctx.lineWidth = 1;
+          for (let x = GOAL_LEFT + 12; x < GOAL_RIGHT; x += 12) {
+            ctx.beginPath();
+            ctx.moveTo(x, yTop);
+            ctx.lineTo(x, yTop + GOAL_DEPTH);
+            ctx.stroke();
+          }
+          for (let y = yTop + 9; y < yTop + GOAL_DEPTH; y += 9) {
+            ctx.beginPath();
+            ctx.moveTo(GOAL_LEFT, y);
+            ctx.lineTo(GOAL_RIGHT, y);
+            ctx.stroke();
+          }
+
+          // إطار المرمى
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          if (isTop) {
+            ctx.moveTo(GOAL_LEFT, yTop + GOAL_DEPTH);
+            ctx.lineTo(GOAL_LEFT, yTop);
+            ctx.lineTo(GOAL_RIGHT, yTop);
+            ctx.lineTo(GOAL_RIGHT, yTop + GOAL_DEPTH);
+          } else {
+            ctx.moveTo(GOAL_LEFT, yTop);
+            ctx.lineTo(GOAL_LEFT, yTop + GOAL_DEPTH);
+            ctx.lineTo(GOAL_RIGHT, yTop + GOAL_DEPTH);
+            ctx.lineTo(GOAL_RIGHT, yTop);
+          }
+          ctx.stroke();
+        };
+
+        drawGoal(-GOAL_DEPTH, true);
+        drawGoal(PITCH_H, false);
+
+        // خطوط الملعب البيضاء
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.lineWidth = 2.6;
+
+        // الحدود الخارجية
+        ctx.strokeRect(0, 0, PITCH_W, PITCH_H);
+
+        // خط المنتصف
+        ctx.beginPath();
+        ctx.moveTo(0, PITCH_H / 2);
+        ctx.lineTo(PITCH_W, PITCH_H / 2);
+        ctx.stroke();
+
+        // دائرة المنتصف
+        ctx.beginPath();
+        ctx.arc(PITCH_W / 2, PITCH_H / 2, 58, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(PITCH_W / 2, PITCH_H / 2, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // مناطق الجزاء والمرمى (أعلى وأسفل)
+        const penW = 240;
+        const penH = 96;
+        const boxW = 148;
+        const boxH = 38;
+
+        // أعلى
+        ctx.strokeRect((PITCH_W - penW) / 2, 0, penW, penH);
+        ctx.strokeRect((PITCH_W - boxW) / 2, 0, boxW, boxH);
+        ctx.beginPath();
+        ctx.arc(PITCH_W / 2, 74, 34, 0.22 * Math.PI, 0.78 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(PITCH_W / 2, 74, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // أسفل
+        ctx.strokeRect((PITCH_W - penW) / 2, PITCH_H - penH, penW, penH);
+        ctx.strokeRect((PITCH_W - boxW) / 2, PITCH_H - boxH, boxW, boxH);
+        ctx.beginPath();
+        ctx.arc(PITCH_W / 2, PITCH_H - 74, 34, 1.22 * Math.PI, 1.78 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(PITCH_W / 2, PITCH_H - 74, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // أقواس الزوايا
+        const cr = 14;
+        ctx.beginPath(); ctx.arc(0, 0, cr, 0, Math.PI / 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(PITCH_W, 0, cr, Math.PI / 2, Math.PI); ctx.stroke();
+        ctx.beginPath(); ctx.arc(PITCH_W, PITCH_H, cr, Math.PI, Math.PI * 1.5); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, PITCH_H, cr, Math.PI * 1.5, Math.PI * 2); ctx.stroke();
+      }
+
+      function drawPlayers() {
+        players.forEach((p, idx) => {
+          const isActive = p.team === "player" && idx === activePlayerIndex && gameState === "playing";
+
+          // حلقة تحديد اللاعب الذي يتحكم فيه المستخدم
+          if (isActive) {
+            ctx.save();
+            ctx.strokeStyle = COLORS.activeRing;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, PLAYER_RADIUS + 5.5, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // ظل اللاعب
+          ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+          ctx.beginPath();
+          ctx.ellipse(p.x + 2, p.y + 5, PLAYER_RADIUS, PLAYER_RADIUS * 0.85, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // جسم اللاعب (دائرة بلون الفريق)
+          const grad = ctx.createRadialGradient(
+            p.x - 4, p.y - 5, 2,
+            p.x, p.y, PLAYER_RADIUS
+          );
+          if (p.team === "player") {
+            grad.addColorStop(0, "#64b5f6");
+            grad.addColorStop(0.6, COLORS.player);
+            grad.addColorStop(1, COLORS.playerDark);
+          } else {
+            grad.addColorStop(0, "#ef9a9a");
+            grad.addColorStop(0.6, COLORS.ai);
+            grad.addColorStop(1, COLORS.aiDark);
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, PLAYER_RADIUS, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = p.role === "gk" ? "#ffe082" : "#ffffff";
+          ctx.lineWidth = p.role === "gk" ? 2.6 : 1.8;
+          ctx.stroke();
+
+          // رقم اللاعب
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 13px 'Segoe UI', Tahoma, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(p.num), p.x, p.y + 0.5);
+        });
+      }
+
+      function drawBall() {
+        const heightScale = 1 + ball.z / 95;
+        const r = BALL_RADIUS * heightScale;
+
+        // ظل الكرة على العشب
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(ball.x + 2 + ball.z * 0.25, ball.y + 4 + ball.z * 0.2, BALL_RADIUS * 1.05, BALL_RADIUS * 0.72, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // جسم الكرة
+        const drawY = ball.y - ball.z * 0.45;
+        const grad = ctx.createRadialGradient(ball.x - 3, drawY - 3, 1.5, ball.x, drawY, r);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.75, "#eceff1");
+        grad.addColorStop(1, "#90a4ae");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(ball.x, drawY, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#263238";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // نقشة بسيطة للكرة
+        ctx.fillStyle = "#263238";
+        ctx.beginPath();
+        ctx.arc(ball.x, drawY, r * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawParticles() {
+        particles.forEach(pt => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, view.width, view.height);
+
+        // خلفية خارج الملعب
+        const bg = ctx.createLinearGradient(0, 0, 0, view.height);
+        bg.addColorStop(0, "#0b2414");
+        bg.addColorStop(0.5, "#11371f");
+        bg.addColorStop(1, "#0b2414");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, view.width, view.height);
+
+        ctx.save();
+        let sx = 0;
+        let sy = 0;
+        if (shakeTime > 0) {
+          sx = (Math.random() - 0.5) * shakePower * 2;
+          sy = (Math.random() - 0.5) * shakePower * 2;
+        }
+        ctx.translate(view.offsetX + sx, view.offsetY + sy);
+        ctx.scale(view.scale, view.scale);
+
+        drawPitch();
+        drawPlayers();
+        drawBall();
+        drawParticles();
+
+        ctx.restore();
+      }
+
+      /* =========================================
+         13. الحلقة الرئيسية (60 إطار/ثانية)
+      ========================================= */
+      function gameLoop(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min(0.033, (timestamp - lastTimestamp) / 1000);
+        lastTimestamp = timestamp;
+
+        if (shakeTime > 0) shakeTime -= dt;
+
+        if (gameState === "playing") {
+          timeLeft -= dt;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            timerEl.textContent = formatTime(0);
+            finishMatch();
+          } else {
+            timerEl.textContent = formatTime(timeLeft);
+            updatePlayers(dt);
+            updateBall(dt);
+          }
+        } else if (gameState === "goal") {
+          goalPauseTimer -= dt;
+          updateBall(dt);
+          if (goalPauseTimer <= 0) {
+            goalBanner.classList.remove("show");
+            resetKickoff(lastKickoffTeam);
+            gameState = "playing";
+            playWhistle(0.22, false);
+          }
+        }
+
+        updateParticles(dt);
+        render();
+        requestAnimationFrame(gameLoop);
+      }
+
+      /* =========================================
+         14. ربط التحكم باللمس (بدون كيبورد)
+      ========================================= */
+      function updateJoystickFromPointer(clientX, clientY) {
+        const rect = joystickZone.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const d = Math.hypot(dx, dy);
+        if (d > joystick.maxDist) {
+          dx = (dx / d) * joystick.maxDist;
+          dy = (dy / d) * joystick.maxDist;
+        }
+        joystick.x = dx / joystick.maxDist;
+        joystick.y = dy / joystick.maxDist;
+        joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+
+      function resetJoystick() {
+        joystick.active = false;
+        joystick.pointerId = null;
+        joystick.x = 0;
+        joystick.y = 0;
+        joystickKnob.style.transform = "translate(0px, 0px)";
+      }
+
+      joystickZone.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        ensureAudio();
+        joystick.active = true;
+        joystick.pointerId = e.pointerId;
+        joystickZone.setPointerCapture(e.pointerId);
+        updateJoystickFromPointer(e.clientX, e.clientY);
+      });
+
+      joystickZone.addEventListener("pointermove", e => {
+        if (!joystick.active || e.pointerId !== joystick.pointerId) return;
+        e.preventDefault();
+        updateJoystickFromPointer(e.clientX, e.clientY);
+      });
+
+      joystickZone.addEventListener("pointerup", e => {
+        if (e.pointerId !== joystick.pointerId) return;
+        resetJoystick();
+      });
+
+      joystickZone.addEventListener("pointercancel", e => {
+        if (e.pointerId !== joystick.pointerId) return;
+        resetJoystick();
+      });
+
+      function bindActionButton(btn, handler) {
+        btn.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          ensureAudio();
+          btn.classList.add("pressed");
+          handler();
+        });
+        btn.addEventListener("pointerup", () => btn.classList.remove("pressed"));
+        btn.addEventListener("pointercancel", () => btn.classList.remove("pressed"));
+        btn.addEventListener("pointerleave", () => btn.classList.remove("pressed"));
+      }
+
+      bindActionButton(passBtn, handlePassAction);
+      bindActionButton(shootBtn, handleShootAction);
+
+      startBtn.addEventListener("click", startMatch);
+      restartBtn.addEventListener("click", startMatch);
+      window.addEventListener("resize", resizeCanvas);
+
+      /* =========================================
+         15. التشغيل الأولي
+      ========================================= */
+      refreshStatsUI();
+      createTeams();
+      resetKickoff("player");
+      resizeCanvas();
+      requestAnimationFrame(gameLoop);
+    })();
+  </script>
+</body>
+</html>
