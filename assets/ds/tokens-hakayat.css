@@ -1,0 +1,21 @@
+/* ==========================================================================
+   حكايات الظلام — shared design tokens (system base, horror accent kept)
+   Same navy surfaces, type rhythm, radius and motion as the rest of the sites.
+   The red accent is this brand's own (horror channel), so it stays red.
+   ========================================================================== */
+:root{
+  --ink:#05080D;
+  --ink-2:#080D15;
+  --ink-3:#0F1723;
+  --bone:#E9EEF6;
+  --ash:#A7B3C2;
+  --ash-2:#8D99A9;
+  --blood:#C4485A;
+  --blood-2:#8A2A38;
+  --ember:#E36A78;
+  --line:rgba(233,238,246,.09);
+  --line-2:rgba(233,238,246,.16);
+  --r:20px;
+  --max:900px;
+}
+::selection{background:rgba(196,72,90,.35);color:#FCF8EE}

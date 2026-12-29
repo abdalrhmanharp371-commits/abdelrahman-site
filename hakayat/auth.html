@@ -72,10 +72,11 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.card,.card::before,.grain,.state,.spin{animation:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/ds/tokens-hakayat.css">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<main class="card">
+<main class="card" data-reveal>
   <div class="head">
     <a class="mark" href="index.html">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 15.2A8.6 8.6 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.6" cy="7.4" r="1.25" fill="currentColor"/></svg>
@@ -226,5 +227,6 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   });
 })();
 </script>
+<script src="../assets/ds/ds.js" defer></script>
 </body>
 </html>

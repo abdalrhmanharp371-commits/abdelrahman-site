@@ -1,0 +1,51 @@
+/* ==========================================================================
+   عبدالرحمن أمين — shared design tokens (mapped onto this site's variable names)
+   Same system as منصة الثانوية: night navy base, gold accent, 20px cards,
+   one type/spacing/radius/motion scale. Dark only.
+   ========================================================================== */
+
+:root{
+  /* surfaces */
+  --ink:#05080D;
+  --ink-2:#080D15;
+  --surface:#0F1723;
+  --surface-2:#131D2A;
+  --surface-3:#182231;
+
+  /* lines */
+  --line:#1E2937;
+  --line-2:#2C3947;
+
+  /* text */
+  --text:#E9EEF6;
+  --text-2:#C2CCD9;
+  --muted:#8D99A9;
+  --faint:#6B7686;
+
+  /* accent: ember = primary gold, brass = champagne second tier */
+  --ember:#E3C77E;
+  --ember-2:#F2DFAE;
+  --ember-deep:#9A7B33;
+  --brass:#EBD9AE;
+  --brass-2:#F6EBC9;
+  --ok:#5CB49A;
+
+  /* shape */
+  --radius:20px;
+  --radius-lg:28px;
+  --radius-sm:14px;
+  --gutter:18px;
+
+  /* rhythm */
+  --sp-section:clamp(46px,9vw,88px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* elevation */
+  --shadow-1:0 1px 2px rgba(0,0,0,.45), 0 14px 34px -24px rgba(0,0,0,.9);
+  --shadow-2:0 30px 70px -40px rgba(0,0,0,.95);
+  --glow:0 0 0 1px rgba(227,199,126,.3), 0 14px 40px -14px rgba(227,199,126,.4);
+}
+
+/* system alignment (kept to the minimum that the palette needs) */
+body{font-weight:400;line-height:1.8}
+::selection{background:rgba(227,199,126,.28);color:#FCF8EE}

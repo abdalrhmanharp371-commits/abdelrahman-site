@@ -356,15 +356,15 @@
 
     <!-- شاشة البداية -->
     <div id="startScreen" class="overlay">
-      <div class="card">
+      <div class="card" data-reveal>
         <h1>⚽ كورة موبايل</h1>
         <p class="subtitle">مباراة سريعة 5 ضد 5<br>أنت الفريق الأزرق والخصم بالأحمر</p>
         <div class="stats-box">
-          <div class="stat-item">
+          <div class="stat-item" data-reveal>
             <div class="stat-label">أفضل أهداف في مباراة</div>
             <div class="stat-value" id="startBestGoals">0</div>
           </div>
-          <div class="stat-item">
+          <div class="stat-item" data-reveal>
             <div class="stat-label">أطول سلسلة انتصارات</div>
             <div class="stat-value" id="startBestStreak">0</div>
           </div>
@@ -376,16 +376,16 @@
 
     <!-- شاشة النهاية -->
     <div id="endScreen" class="overlay hidden">
-      <div class="card">
+      <div class="card" data-reveal>
         <h1>انتهت المباراة</h1>
         <div class="final-score" id="finalScoreText">0 - 0</div>
         <div id="resultBadge" class="result-badge draw">تعادل</div>
         <div class="stats-box">
-          <div class="stat-item">
+          <div class="stat-item" data-reveal>
             <div class="stat-label">السلسلة الحالية</div>
             <div class="stat-value" id="endCurrentStreak">0</div>
           </div>
-          <div class="stat-item">
+          <div class="stat-item" data-reveal>
             <div class="stat-label">أطول سلسلة</div>
             <div class="stat-value" id="endBestStreak">0</div>
           </div>
@@ -1639,5 +1639,6 @@
       requestAnimationFrame(gameLoop);
     })();
   </script>
+<script src="assets/ds/ds.js" defer></script>
 </body>
 </html>
